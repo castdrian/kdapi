@@ -1,6 +1,6 @@
 {
 	"name": "@castdrian/kdapi",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"type": "module",
 	"description": "kpop idol and group dataset with fast multilingual search",
 	"main": "dist/index.js",
@@ -20,7 +20,11 @@
 		"type": "git",
 		"url": "git+https://github.com/castdrian/kdapi.git"
 	},
-	"files": ["dist", "data/dataset.json", "data/metadata.json"],
+	"files": [
+		"dist",
+		"data/dataset.json",
+		"data/metadata.json"
+	],
 	"scripts": {
 		"dataset": "cargo run --release --quiet -- build",
 		"dataset:base": "cargo run --release --quiet -- base",
