@@ -52,6 +52,7 @@ export type Socials = Partial<Record<SocialPlatform, string>>;
 export interface Sources {
 	kpopping?: string;
 	wikidata?: string;
+	fandom?: string;
 }
 
 export interface Membership {

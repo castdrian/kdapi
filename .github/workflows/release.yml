@@ -68,7 +68,7 @@ jobs:
       - run: bun install --frozen-lockfile
 
       - name: Build dataset
-        run: cargo run --release --quiet -- build --snapshot wikidata.json
+        run: cargo run --release --quiet -- build --snapshot wikidata.json --fandom fandom.json
 
       - name: Verify dataset
         run: bun test
@@ -128,4 +128,4 @@ jobs:
           gh release create "v$version" data/dataset.json data/metadata.json \
             --target "$(git rev-parse HEAD)" \
             --title "v$version" \
-            --notes "$(jq -r '"\(.idols.total) idols, \(.groups.total) groups. Wikidata fetched \(.wikidataFetchedAt)."' data/metadata.json)"
+            --notes "$(jq -r '"\(.idols.total) idols, \(.groups.total) groups. Wikidata fetched \(.wikidataFetchedAt), Kpop Wiki fetched \(.fandomFetchedAt)."' data/metadata.json)"

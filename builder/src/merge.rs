@@ -16,9 +16,10 @@ pub struct Report {
     pub added_memberships: usize,
     pub ended_memberships: usize,
     pub disbanded_groups: usize,
+    pub fandom: crate::enrich::Report,
 }
 
-fn is_dead_image(url: &str) -> bool {
+pub(crate) fn is_dead_image(url: &str) -> bool {
     url.contains("kpopping.com/")
 }
 
@@ -43,7 +44,7 @@ fn last_path_segment(url: &str) -> Option<String> {
         .map(str::to_string)
 }
 
-fn social_keys(socials: &Socials) -> Vec<String> {
+pub(crate) fn social_keys(socials: &Socials) -> Vec<String> {
     let mut keys = Vec::new();
     for (kind, url) in socials {
         let key = match kind.as_str() {
@@ -95,7 +96,7 @@ fn entity_names(entity: &Entity) -> HashSet<String> {
         .collect()
 }
 
-fn idol_names(idol: &Idol) -> HashSet<String> {
+pub(crate) fn idol_names(idol: &Idol) -> HashSet<String> {
     [
         Some(&idol.name),
         idol.names.korean.as_ref(),
@@ -110,7 +111,7 @@ fn idol_names(idol: &Idol) -> HashSet<String> {
     .collect()
 }
 
-fn group_names(group: &Group) -> HashSet<String> {
+pub(crate) fn group_names(group: &Group) -> HashSet<String> {
     [
         Some(&group.name),
         group.names.korean.as_ref(),
@@ -124,18 +125,18 @@ fn group_names(group: &Group) -> HashSet<String> {
     .collect()
 }
 
-fn year(date: Option<&String>) -> Option<i32> {
+pub(crate) fn year(date: Option<&String>) -> Option<i32> {
     date.and_then(|d| d.get(..4)).and_then(|y| y.parse().ok())
 }
 
-fn years_close(a: Option<i32>, b: Option<i32>) -> bool {
+pub(crate) fn years_close(a: Option<i32>, b: Option<i32>) -> bool {
     match (a, b) {
         (Some(a), Some(b)) => (a - b).abs() <= 1,
         _ => false,
     }
 }
 
-fn years_compatible(a: Option<i32>, b: Option<i32>) -> bool {
+pub(crate) fn years_compatible(a: Option<i32>, b: Option<i32>) -> bool {
     match (a, b) {
         (Some(a), Some(b)) => (a - b).abs() <= 1,
         _ => true,
@@ -180,7 +181,7 @@ fn socials_from(entity: &Entity) -> Socials {
     socials
 }
 
-fn fill<T: Clone>(target: &mut Option<T>, value: Option<T>) {
+pub(crate) fn fill<T: Clone>(target: &mut Option<T>, value: Option<T>) {
     if target.is_none() {
         *target = value;
     }
@@ -404,6 +405,7 @@ fn new_group(entity: &Entity, snapshot: &Snapshot) -> Option<Group> {
         sources: Sources {
             kpopping: None,
             wikidata: Some(entity.qid.clone()),
+            fandom: None,
         },
     })
 }
@@ -449,6 +451,7 @@ fn new_idol(entity: &Entity, snapshot: &Snapshot) -> Option<Idol> {
         sources: Sources {
             kpopping: None,
             wikidata: Some(entity.qid.clone()),
+            fandom: None,
         },
     })
 }
@@ -463,24 +466,24 @@ fn years_text(link: &Link) -> Option<String> {
     }
 }
 
-struct NameGuard {
+pub(crate) struct NameGuard {
     years: HashMap<String, Vec<Option<i32>>>,
 }
 
 impl NameGuard {
-    fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             years: HashMap::new(),
         }
     }
 
-    fn add(&mut self, names: impl IntoIterator<Item = String>, year: Option<i32>) {
+    pub(crate) fn add(&mut self, names: impl IntoIterator<Item = String>, year: Option<i32>) {
         for name in names {
             self.years.entry(name).or_default().push(year);
         }
     }
 
-    fn collides(&self, names: &HashSet<String>, year: Option<i32>) -> bool {
+    pub(crate) fn collides(&self, names: &HashSet<String>, year: Option<i32>) -> bool {
         names.iter().any(|n| {
             self.years
                 .get(n)
@@ -547,7 +550,11 @@ fn without_fictional_groups(snapshot: &Snapshot) -> Snapshot {
     }
 }
 
-pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
+pub fn merge(
+    base: Dataset,
+    snapshot: &Snapshot,
+    fandom: &crate::fandom::Snapshot,
+) -> (Dataset, Report) {
     let snapshot = &without_fictional_groups(snapshot);
     let mut report = Report::default();
     let Dataset {
@@ -731,6 +738,8 @@ pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
             }),
         }
     }
+
+    report.fandom = crate::enrich::apply(&mut idols, &mut groups, fandom);
 
     let genders: HashMap<String, Option<Gender>> =
         idols.iter().map(|i| (i.id.clone(), i.gender)).collect();

@@ -173,3 +173,4 @@ dist
 # Rust
 target/
 wikidata.json
+fandom.json

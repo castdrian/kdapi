@@ -361,6 +361,7 @@ pub fn parse_idol(doc: &Html, url: &str) -> Option<Idol> {
         sources: Sources {
             kpopping: Some(url.to_string()),
             wikidata: None,
+            fandom: None,
         },
     };
     native_names(doc, &mut idol.names);
@@ -461,6 +462,7 @@ pub fn parse_group(doc: &Html, url: &str) -> Option<Group> {
         sources: Sources {
             kpopping: Some(url.to_string()),
             wikidata: None,
+            fandom: None,
         },
     };
     native_names(doc, &mut group.names);

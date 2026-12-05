@@ -85,6 +85,18 @@ describe("search", () => {
 		expect(first?.item.id).toBe("idol/Karina2");
 	});
 
+	test("ranks stage names above aliases", () => {
+		const results = search("yujin", { type: "idol", limit: 5 });
+		expect(results[0]?.item.name).toBe("Yujin");
+		expect(results.map((r) => r.item.id)).not.toContain("idol/Yunho");
+	});
+
+	test("links entries to their kpop wiki pages with photos", () => {
+		const yujin = getItemById("idol/Yujin3") as Idol;
+		expect(yujin.sources.fandom).toBe("https://kpop.fandom.com/wiki/An_Yujin");
+		expect(yujin.imageUrl).toStartWith("https://static.wikia.nocookie.net/");
+	});
+
 	test("filters by type", () => {
 		expect(
 			search("sumin", { type: "idol" }).every((r) => r.type === "idol"),

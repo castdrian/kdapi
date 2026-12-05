@@ -4,6 +4,7 @@ const NO_MATCH = Number.POSITIVE_INFINITY;
 const MEMBER_PENALTY = 4;
 const FUZZY_WHEN_FEWER_THAN = 5;
 const TOKEN_PENALTY = 0.5;
+const ALIAS_PENALTY = 0.5;
 const CONTEXT_PENALTY: Record<EntityType, number> = { idol: 1, group: 2 };
 
 export function normalize(text: string): string {
@@ -79,10 +80,20 @@ function bestScore(
 	return best;
 }
 
+function entryScore(entry: IndexEntry, needle: string, fuzzy: boolean): number {
+	const named = bestScore(entry.keys, needle, fuzzy);
+	if (named === 0) return 0;
+	return Math.min(
+		named,
+		bestScore(entry.aliases, needle, fuzzy) + ALIAS_PENALTY,
+	);
+}
+
 interface IndexEntry {
 	type: EntityType;
 	item: Idol | Group;
 	keys: string[];
+	aliases: string[];
 	context: string[];
 	popularity: number;
 	order: number;
@@ -109,8 +120,8 @@ function idolEntry(idol: Idol): IndexEntry {
 			idol.names.chinese,
 			idol.names.full,
 			idol.names.native,
-			...(idol.names.aliases ?? []),
 		]),
+		aliases: unique(idol.names.aliases ?? []),
 		context: unique((idol.groups ?? []).map((g) => g.name)),
 		popularity: idol.rank ?? Number.MAX_SAFE_INTEGER,
 		order: 0,
@@ -126,8 +137,8 @@ function groupEntry(group: Group): IndexEntry {
 			group.names.korean,
 			group.names.japanese,
 			group.names.chinese,
-			...(group.names.aliases ?? []),
 		]),
+		aliases: unique(group.names.aliases ?? []),
 		context: unique((group.members ?? []).map((m) => m.name)),
 		popularity: group.rank ?? Number.MAX_SAFE_INTEGER,
 		order: 0,
@@ -142,7 +153,7 @@ function tokenScore(
 	let total = 0;
 	let matchedPrimary = false;
 	for (const token of tokens) {
-		const primary = bestScore(entry.keys, token, fuzzy);
+		const primary = entryScore(entry, token, fuzzy);
 		const context =
 			bestScore(entry.context, token, fuzzy) + CONTEXT_PENALTY[entry.type];
 		if (primary <= context) matchedPrimary = true;
@@ -189,7 +200,7 @@ export class SearchIndex {
 		const scores = new Map<IndexEntry, number>();
 		for (const entry of this.entries) {
 			if (type !== "all" && entry.type !== type) continue;
-			let score = bestScore(entry.keys, whole, fuzzy);
+			let score = entryScore(entry, whole, fuzzy);
 			if (tokens.length > 1) {
 				score = Math.min(score, tokenScore(entry, tokens, fuzzy));
 			}
