@@ -18,6 +18,10 @@ pub struct Report {
     pub disbanded_groups: usize,
 }
 
+fn is_dead_image(url: &str) -> bool {
+    url.contains("kpopping.com/")
+}
+
 pub fn normalize(text: &str) -> String {
     text.chars()
         .filter(|c| c.is_alphanumeric())
@@ -494,7 +498,57 @@ fn label_names(entity: &Entity) -> HashSet<String> {
         .collect()
 }
 
+const FICTIONAL_GROUP_TYPES: [&str; 2] = ["Q6619719", "Q3736859"];
+
+fn without_fictional_groups(snapshot: &Snapshot) -> Snapshot {
+    let fictional: HashSet<&str> = snapshot
+        .groups
+        .iter()
+        .filter(|g| {
+            g.item("instance")
+                .any(|i| FICTIONAL_GROUP_TYPES.contains(&i.as_str()))
+        })
+        .map(|g| g.qid.as_str())
+        .collect();
+    let linked_only_to_fictional: HashSet<&str> = snapshot
+        .people
+        .iter()
+        .map(|p| p.qid.as_str())
+        .filter(|qid| {
+            let mut groups = snapshot
+                .links
+                .iter()
+                .filter(|l| l.person == *qid)
+                .map(|l| l.group.as_str())
+                .peekable();
+            groups.peek().is_some() && groups.all(|g| fictional.contains(g))
+        })
+        .collect();
+    Snapshot {
+        groups: snapshot
+            .groups
+            .iter()
+            .filter(|g| !fictional.contains(g.qid.as_str()))
+            .cloned()
+            .collect(),
+        people: snapshot
+            .people
+            .iter()
+            .filter(|p| !linked_only_to_fictional.contains(p.qid.as_str()))
+            .cloned()
+            .collect(),
+        links: snapshot
+            .links
+            .iter()
+            .filter(|l| !fictional.contains(l.group.as_str()))
+            .cloned()
+            .collect(),
+        ..snapshot.clone()
+    }
+}
+
 pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
+    let snapshot = &without_fictional_groups(snapshot);
     let mut report = Report::default();
     let Dataset {
         mut idols,
@@ -533,6 +587,9 @@ pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
                     fill(&mut group.sources.wikidata, Some(entity.qid.clone()));
                     fill_names(&mut group.names, entity);
                     fill_socials(&mut group.socials, entity);
+                    if let Some(file) = entity.strings.get("image") {
+                        group.image_url = Some(commons_image(file));
+                    }
                     fill(
                         &mut group.debut_date,
                         entity.dates.get("inception").cloned(),
@@ -580,8 +637,8 @@ pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
                     fill(&mut idol.birth_date, entity.dates.get("birth").cloned());
                     fill(&mut idol.height_cm, entity.height_cm);
                     fill(&mut idol.country, country(entity, "citizenship", snapshot));
-                    if idol.image_url.is_none() {
-                        idol.image_url = entity.strings.get("image").map(|f| commons_image(f));
+                    if let Some(file) = entity.strings.get("image") {
+                        idol.image_url = Some(commons_image(file));
                     }
                     if let Some(death) = entity.dates.get("death") {
                         fill(&mut idol.death_date, Some(death.clone()));
@@ -693,6 +750,16 @@ pub fn merge(base: Dataset, snapshot: &Snapshot) -> (Dataset, Report) {
             (false, true) => Some(GroupType::Boy),
             _ => None,
         };
+    }
+
+    for url in idols
+        .iter_mut()
+        .map(|i| &mut i.image_url)
+        .chain(groups.iter_mut().map(|g| &mut g.image_url))
+    {
+        if url.as_deref().is_some_and(is_dead_image) {
+            *url = None;
+        }
     }
 
     idols.sort_by(|a, b| a.id.cmp(&b.id));

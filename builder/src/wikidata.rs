@@ -45,7 +45,7 @@ pub struct Link {
     pub end: Option<String>,
 }
 
-#[derive(Debug, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Snapshot {
     pub fetched_at: String,
     pub groups: Vec<Entity>,
@@ -505,7 +505,44 @@ pub fn fetch() -> Result<Snapshot> {
     })
 }
 
+const THUMBNAIL_WIDTH: u32 = 500;
+
 pub fn commons_image(file: &str) -> String {
-    let name = file.rsplit('/').next().unwrap_or(file);
-    format!("https://commons.wikimedia.org/wiki/Special:FilePath/{name}?width=600")
+    use md5::{Digest, Md5};
+    let name = file
+        .rsplit('/')
+        .next()
+        .unwrap_or(file)
+        .trim()
+        .replace(' ', "_");
+    let hash: String = Md5::digest(name.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    let rendered = if name.to_lowercase().ends_with(".svg") {
+        format!("{THUMBNAIL_WIDTH}px-{name}.png")
+    } else {
+        format!("{THUMBNAIL_WIDTH}px-{name}")
+    };
+    let mut url = reqwest::Url::parse("https://upload.wikimedia.org/wikipedia/commons/thumb/")
+        .expect("valid base url");
+    url.path_segments_mut()
+        .expect("base url has path")
+        .pop_if_empty()
+        .extend([&hash[..1], &hash[..2], &name, &rendered]);
+    url.to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::commons_image;
+
+    #[test]
+    fn builds_commons_thumbnail_urls() {
+        assert_eq!(
+            commons_image("KARINA - AESPA - 2025.01.28.jpg"),
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/KARINA_-_AESPA_-_2025.01.28.jpg/500px-KARINA_-_AESPA_-_2025.01.28.jpg"
+        );
+        assert!(commons_image("Logo.svg").ends_with("/500px-Logo.svg.png"));
+    }
 }

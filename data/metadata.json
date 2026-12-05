@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T19:35:37Z",
-  "wikidataFetchedAt": "2026-12-05T19:27:35Z",
+  "generatedAt": "2026-12-05T20:46:02Z",
+  "wikidataFetchedAt": "2026-12-05T20:11:42Z",
   "kpoppingSnapshot": "2025-09-29",
   "idols": {
-    "total": 8941,
-    "female": 5255,
-    "male": 3686,
-    "active": 7773,
+    "total": 8928,
+    "female": 5246,
+    "male": 3682,
+    "active": 7760,
     "kpopping": 8706,
-    "wikidata": 2207
+    "wikidata": 2193
   },
   "groups": {
-    "total": 1865,
-    "girl": 1036,
+    "total": 1864,
+    "girl": 1035,
     "boy": 680,
     "coed": 116,
-    "active": 1009,
+    "active": 1008,
     "kpopping": 1663,
-    "wikidata": 903
+    "wikidata": 898
   }
 }
