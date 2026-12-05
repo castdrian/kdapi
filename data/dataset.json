@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T22:05:15Z",
+  "generatedAt": "2026-12-05T22:09:17Z",
   "idols": [
     {
       "id": "idol/0820",
@@ -3853,6 +3853,11 @@
           "years": "2019-present"
         },
         {
+          "id": "group/wiki-Hi_Dream",
+          "name": "Hi Dream",
+          "current": false
+        },
+        {
           "id": "group/wiki-A4TEEN",
           "name": "A4TEEN",
           "current": false
@@ -3861,11 +3866,6 @@
           "id": "group/wiki-S2IT",
           "name": "S2IT",
           "current": true
-        },
-        {
-          "id": "group/wiki-Hi_Dream",
-          "name": "Hi Dream",
-          "current": false
         }
       ],
       "languages": [
@@ -5295,13 +5295,13 @@
           "years": "2014-2016"
         },
         {
-          "id": "group/wiki-N-Bulance",
-          "name": "N-Bulance",
+          "id": "group/Q21710109",
+          "name": "Orange",
           "current": false
         },
         {
-          "id": "group/Q21710109",
-          "name": "Orange",
+          "id": "group/wiki-N-Bulance",
+          "name": "N-Bulance",
           "current": false
         }
       ],
@@ -9349,14 +9349,14 @@
       ],
       "groups": [
         {
-          "id": "group/Q141169771",
-          "name": "WAYF Boys",
-          "current": true
-        },
-        {
           "id": "group/wiki-DREW_&_JAE",
           "name": "DREW & JAE",
           "current": false
+        },
+        {
+          "id": "group/Q141169771",
+          "name": "WAYF Boys",
+          "current": true
         }
       ],
       "languages": [
@@ -11227,13 +11227,13 @@
           "years": "2011-2015"
         },
         {
-          "id": "group/wiki-Aoora_&_Hoik",
-          "name": "Aoora & Hoik",
+          "id": "group/wiki-One_X",
+          "name": "One X",
           "current": false
         },
         {
-          "id": "group/wiki-One_X",
-          "name": "One X",
+          "id": "group/wiki-Aoora_&_Hoik",
+          "name": "Aoora & Hoik",
           "current": false
         }
       ],
@@ -11891,13 +11891,13 @@
           "years": "2020-2024"
         },
         {
-          "id": "group/wiki-MyBling",
-          "name": "MyBling",
+          "id": "group/wiki-Sugar_Powder",
+          "name": "Sugar Powder",
           "current": false
         },
         {
-          "id": "group/wiki-Sugar_Powder",
-          "name": "Sugar Powder",
+          "id": "group/wiki-MyBling",
+          "name": "MyBling",
           "current": false
         }
       ],
@@ -17148,13 +17148,13 @@
           "years": "2019-2021"
         },
         {
-          "id": "group/wiki-I-REX",
-          "name": "I-REX",
+          "id": "group/Q48937388",
+          "name": "BOYS24",
           "current": false
         },
         {
-          "id": "group/Q48937388",
-          "name": "BOYS24",
+          "id": "group/wiki-I-REX",
+          "name": "I-REX",
           "current": false
         }
       ],
@@ -32026,13 +32026,13 @@
           "years": "2022-present"
         },
         {
-          "id": "group/wiki-UTH",
-          "name": "UTH",
+          "id": "group/wiki-ATEEN",
+          "name": "ATEEN",
           "current": false
         },
         {
-          "id": "group/wiki-ATEEN",
-          "name": "ATEEN",
+          "id": "group/wiki-UTH",
+          "name": "UTH",
           "current": false
         }
       ],
@@ -33647,13 +33647,13 @@
       ],
       "groups": [
         {
-          "id": "group/SWINCLE",
-          "name": "SWINCLE",
+          "id": "group/C-L-O",
+          "name": "C.L.O",
           "current": false
         },
         {
-          "id": "group/C-L-O",
-          "name": "C.L.O",
+          "id": "group/SWINCLE",
+          "name": "SWINCLE",
           "current": false
         }
       ],
@@ -46956,11 +46956,6 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-4IREN",
-          "name": "4IREN",
-          "current": false
-        },
-        {
           "id": "group/wiki-HOWZ",
           "name": "HOWZ",
           "current": false
@@ -46969,6 +46964,11 @@
           "id": "group/Q141290454",
           "name": "Heart Of Woman",
           "current": true
+        },
+        {
+          "id": "group/wiki-4IREN",
+          "name": "4IREN",
+          "current": false
         }
       ],
       "languages": [
@@ -67570,13 +67570,13 @@
       ],
       "groups": [
         {
-          "id": "group/AxisB",
-          "name": "AxisB",
+          "id": "group/F1RST",
+          "name": "F1RST",
           "current": false
         },
         {
-          "id": "group/F1RST",
-          "name": "F1RST",
+          "id": "group/AxisB",
+          "name": "AxisB",
           "current": false
         },
         {
@@ -69888,13 +69888,13 @@
           "years": "2020-present"
         },
         {
-          "id": "group/wiki-EASTONE",
-          "name": "EASTONE",
+          "id": "group/wiki-Be_on_new",
+          "name": "Be on new",
           "current": false
         },
         {
-          "id": "group/wiki-Be_on_new",
-          "name": "Be on new",
+          "id": "group/wiki-EASTONE",
+          "name": "EASTONE",
           "current": false
         },
         {
@@ -95924,13 +95924,13 @@
           "years": "2019-2021"
         },
         {
-          "id": "group/wiki-EASTONE",
-          "name": "EASTONE",
+          "id": "group/wiki-IN4MAL",
+          "name": "IN4MAL",
           "current": false
         },
         {
-          "id": "group/wiki-IN4MAL",
-          "name": "IN4MAL",
+          "id": "group/wiki-EASTONE",
+          "name": "EASTONE",
           "current": false
         }
       ],
@@ -115541,11 +115541,6 @@
           "years": "2020-2024"
         },
         {
-          "id": "group/wiki-MyBling",
-          "name": "MyBling",
-          "current": false
-        },
-        {
           "id": "group/I-Z",
           "name": "I:Z",
           "current": false
@@ -115553,6 +115548,11 @@
         {
           "id": "group/wiki-Sugar_Powder",
           "name": "Sugar Powder",
+          "current": false
+        },
+        {
+          "id": "group/wiki-MyBling",
+          "name": "MyBling",
           "current": false
         }
       ],
@@ -117867,8 +117867,8 @@
           "years": "2019-present"
         },
         {
-          "id": "group/wiki-Challenger_(group)",
-          "name": "Challenger",
+          "id": "group/wiki-NXMERCY",
+          "name": "NXMERCY",
           "current": false
         },
         {
@@ -117877,8 +117877,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-NXMERCY",
-          "name": "NXMERCY",
+          "id": "group/wiki-Challenger_(group)",
+          "name": "Challenger",
           "current": false
         }
       ],
@@ -126510,6 +126510,11 @@
       ],
       "groups": [
         {
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
+          "current": false
+        },
+        {
           "id": "group/Leader-S",
           "name": "Leader'S",
           "current": false
@@ -126517,11 +126522,6 @@
         {
           "id": "group/Pocket-Girls",
           "name": "Pocket Girls",
-          "current": false
-        },
-        {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
           "current": false
         }
       ],
@@ -128385,13 +128385,13 @@
           "years": "2008-2018,2021-2023"
         },
         {
-          "id": "group/wiki-UX1",
-          "name": "UX1",
+          "id": "group/wiki-Soohyun&Hoon",
+          "name": "Soohyun&Hoon",
           "current": true
         },
         {
-          "id": "group/wiki-Soohyun&Hoon",
-          "name": "Soohyun&Hoon",
+          "id": "group/wiki-UX1",
+          "name": "UX1",
           "current": true
         },
         {
@@ -133558,13 +133558,13 @@
           "years": "2020-2021,2023-present"
         },
         {
-          "id": "group/wiki-SAVE_(group)",
-          "name": "SAVE",
+          "id": "group/Q97657603",
+          "name": "ZPZG",
           "current": false
         },
         {
-          "id": "group/Q97657603",
-          "name": "ZPZG",
+          "id": "group/wiki-SAVE_(group)",
+          "name": "SAVE",
           "current": false
         }
       ],
@@ -145914,13 +145914,13 @@
           "years": "2006-2009"
         },
         {
-          "id": "group/wiki-XING_HARMONY",
-          "name": "XING HARMONY",
+          "id": "group/wiki-Singing_In_The_Rain",
+          "name": "Singing In The Rain",
           "current": false
         },
         {
-          "id": "group/wiki-Singing_In_The_Rain",
-          "name": "Singing In The Rain",
+          "id": "group/wiki-XING_HARMONY",
+          "name": "XING HARMONY",
           "current": false
         },
         {
@@ -152591,13 +152591,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-OFF_THE_CUFF",
-          "name": "OFF THE CUFF",
+          "id": "group/Q97339179",
+          "name": "A6P",
           "current": false
         },
         {
-          "id": "group/Q97339179",
-          "name": "A6P",
+          "id": "group/wiki-OFF_THE_CUFF",
+          "name": "OFF THE CUFF",
           "current": false
         }
       ],
@@ -156502,8 +156502,8 @@
           "years": "2018-present"
         },
         {
-          "id": "group/wiki-GET.T",
-          "name": "GET.T",
+          "id": "group/wiki-B:SKIT",
+          "name": "B:SKIT",
           "current": false
         },
         {
@@ -156512,8 +156512,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-B:SKIT",
-          "name": "B:SKIT",
+          "id": "group/wiki-GET.T",
+          "name": "GET.T",
           "current": false
         },
         {
@@ -160729,14 +160729,14 @@
           "current": true
         },
         {
-          "id": "group/wiki-BE:MIN",
-          "name": "BE:MIN",
-          "current": true
-        },
-        {
           "id": "group/Q48937388",
           "name": "BOYS24",
           "current": false
+        },
+        {
+          "id": "group/wiki-BE:MIN",
+          "name": "BE:MIN",
+          "current": true
         }
       ],
       "languages": [
@@ -162919,13 +162919,13 @@
           "years": "2012-2013"
         },
         {
-          "id": "group/wiki-Uniteen",
-          "name": "Uniteen",
+          "id": "group/wiki-Sweety_(group)",
+          "name": "Sweety",
           "current": false
         },
         {
-          "id": "group/wiki-Sweety_(group)",
-          "name": "Sweety",
+          "id": "group/wiki-Uniteen",
+          "name": "Uniteen",
           "current": false
         }
       ],
@@ -171670,13 +171670,13 @@
           "years": "2014-2019"
         },
         {
-          "id": "group/Q486808",
-          "name": "N-Train",
+          "id": "group/wiki-Tachyon",
+          "name": "Tachyon",
           "current": false
         },
         {
-          "id": "group/wiki-Tachyon",
-          "name": "Tachyon",
+          "id": "group/Q486808",
+          "name": "N-Train",
           "current": false
         }
       ],
@@ -173475,13 +173475,13 @@
           "years": "2019-2023"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -181859,13 +181859,13 @@
           "years": "2019-2021"
         },
         {
-          "id": "group/MEGAMAX",
-          "name": "MEGAMAX",
+          "id": "group/wiki-Underdog",
+          "name": "Underdog",
           "current": false
         },
         {
-          "id": "group/wiki-Underdog",
-          "name": "Underdog",
+          "id": "group/MEGAMAX",
+          "name": "MEGAMAX",
           "current": false
         }
       ],
@@ -182190,13 +182190,13 @@
           "years": "2019-2023"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -183238,8 +183238,8 @@
           "years": "2018-present"
         },
         {
-          "id": "group/wiki-GET.T",
-          "name": "GET.T",
+          "id": "group/wiki-B:SKIT",
+          "name": "B:SKIT",
           "current": false
         },
         {
@@ -183248,8 +183248,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-B:SKIT",
-          "name": "B:SKIT",
+          "id": "group/wiki-GET.T",
+          "name": "GET.T",
           "current": false
         },
         {
@@ -201761,14 +201761,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-KOKOON",
-          "name": "KOKOON",
-          "current": true
-        },
-        {
           "id": "group/Q63137609",
           "name": "ASTIN",
           "current": false
+        },
+        {
+          "id": "group/wiki-KOKOON",
+          "name": "KOKOON",
+          "current": true
         }
       ],
       "languages": [
@@ -277818,13 +277818,13 @@
           "years": "2020-2021"
         },
         {
-          "id": "group/wiki-Daystar_(group)",
-          "name": "Daystar",
+          "id": "group/wiki-On_Top",
+          "name": "On Top",
           "current": true
         },
         {
-          "id": "group/wiki-On_Top",
-          "name": "On Top",
+          "id": "group/wiki-Daystar_(group)",
+          "name": "Daystar",
           "current": true
         }
       ],
@@ -299245,14 +299245,14 @@
       ],
       "groups": [
         {
-          "id": "group/Witchers",
-          "name": "Witchers",
-          "current": false
-        },
-        {
           "id": "group/wiki-Celai_(M1)",
           "name": "Celai",
           "current": true
+        },
+        {
+          "id": "group/Witchers",
+          "name": "Witchers",
+          "current": false
         }
       ],
       "languages": [
@@ -307124,14 +307124,14 @@
           "current": true
         },
         {
-          "id": "group/Q125200752",
-          "name": "허용별",
-          "current": true
-        },
-        {
           "id": "group/Q9136905",
           "name": "A'ST1",
           "current": false
+        },
+        {
+          "id": "group/Q125200752",
+          "name": "허용별",
+          "current": true
         }
       ],
       "languages": [
@@ -348580,8 +348580,13 @@
           "years": "2019-present"
         },
         {
-          "id": "group/wiki-BLAST",
-          "name": "BLAST",
+          "id": "group/wiki-Hi5",
+          "name": "Hi5",
+          "current": false
+        },
+        {
+          "id": "group/wiki-Underdog",
+          "name": "Underdog",
           "current": false
         },
         {
@@ -348590,13 +348595,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-Hi5",
-          "name": "Hi5",
-          "current": false
-        },
-        {
-          "id": "group/wiki-Underdog",
-          "name": "Underdog",
+          "id": "group/wiki-BLAST",
+          "name": "BLAST",
           "current": false
         }
       ],
@@ -378768,13 +378768,13 @@
           "years": "2020-present"
         },
         {
-          "id": "group/wiki-SAVE_(group)",
-          "name": "SAVE",
+          "id": "group/wiki-NXMERCY",
+          "name": "NXMERCY",
           "current": false
         },
         {
-          "id": "group/wiki-NXMERCY",
-          "name": "NXMERCY",
+          "id": "group/wiki-SAVE_(group)",
+          "name": "SAVE",
           "current": false
         }
       ],
@@ -381567,14 +381567,14 @@
           "years": "2012-2021"
         },
         {
-          "id": "group/wiki-Duo_Flo",
-          "name": "Duo Flo",
-          "current": true
-        },
-        {
           "id": "group/wiki-Soda_Bomb",
           "name": "Soda Bomb",
           "current": false
+        },
+        {
+          "id": "group/wiki-Duo_Flo",
+          "name": "Duo Flo",
+          "current": true
         }
       ],
       "socials": {
@@ -402863,13 +402863,13 @@
           "years": "2016-2021,2024-present"
         },
         {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
+          "id": "group/wiki-ESQ",
+          "name": "ESQ",
           "current": false
         },
         {
-          "id": "group/wiki-ESQ",
-          "name": "ESQ",
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
           "current": false
         }
       ],
@@ -403340,13 +403340,13 @@
           "years": "2018-present"
         },
         {
-          "id": "group/wiki-CHAZE",
-          "name": "CHAZE",
+          "id": "group/wiki-ONE_A_DAY_(2019_group)",
+          "name": "ONE A DAY",
           "current": false
         },
         {
-          "id": "group/wiki-ONE_A_DAY_(2019_group)",
-          "name": "ONE A DAY",
+          "id": "group/wiki-CHAZE",
+          "name": "CHAZE",
           "current": false
         }
       ],
@@ -408740,14 +408740,14 @@
           "years": "2010-2017"
         },
         {
-          "id": "group/wiki-ZE:A_4U",
-          "name": "ZE:A 4U",
-          "current": true
-        },
-        {
           "id": "group/wiki-ZE:A_J",
           "name": "ZE:A J",
           "current": false
+        },
+        {
+          "id": "group/wiki-ZE:A_4U",
+          "name": "ZE:A 4U",
+          "current": true
         },
         {
           "id": "group/wiki-1989_(duo)",
@@ -413726,13 +413726,13 @@
           "years": "2008-present"
         },
         {
-          "id": "group/wiki-BLAST",
-          "name": "BLAST",
+          "id": "group/wiki-Reve",
+          "name": "Reve",
           "current": false
         },
         {
-          "id": "group/wiki-Reve",
-          "name": "Reve",
+          "id": "group/wiki-BLAST",
+          "name": "BLAST",
           "current": false
         }
       ],
@@ -426057,13 +426057,13 @@
           "years": "2019-2020"
         },
         {
-          "id": "group/wiki-Brick_Five",
-          "name": "Brick Five",
+          "id": "group/wiki-Kingdom_(2018_group)",
+          "name": "Kingdom",
           "current": false
         },
         {
-          "id": "group/wiki-Kingdom_(2018_group)",
-          "name": "Kingdom",
+          "id": "group/wiki-Brick_Five",
+          "name": "Brick Five",
           "current": false
         }
       ],
@@ -429723,13 +429723,13 @@
           "years": "2023-2024"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -440650,13 +440650,13 @@
           "years": "2017-2019"
         },
         {
-          "id": "group/Q113016473",
-          "name": "ALDL",
+          "id": "group/Q96401398",
+          "name": "Red Square",
           "current": false
         },
         {
-          "id": "group/Q96401398",
-          "name": "Red Square",
+          "id": "group/Q113016473",
+          "name": "ALDL",
           "current": false
         }
       ],
@@ -443190,13 +443190,13 @@
           "years": "2021-present"
         },
         {
-          "id": "group/wiki-Dream_Candy",
-          "name": "Dream Candy",
+          "id": "group/wiki-LUNA_KIDS",
+          "name": "LUNA KIDS",
           "current": false
         },
         {
-          "id": "group/wiki-LUNA_KIDS",
-          "name": "LUNA KIDS",
+          "id": "group/wiki-Dream_Candy",
+          "name": "Dream Candy",
           "current": false
         }
       ],
@@ -451795,13 +451795,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-EVERMORE_MUSE",
-          "name": "EVERMORE MUSE",
+          "id": "group/wiki-WizarD",
+          "name": "WizarD",
           "current": false
         },
         {
-          "id": "group/wiki-WizarD",
-          "name": "WizarD",
+          "id": "group/wiki-EVERMORE_MUSE",
+          "name": "EVERMORE MUSE",
           "current": false
         }
       ],
@@ -462359,13 +462359,13 @@
           "years": "2019-2021"
         },
         {
-          "id": "group/wiki-BARA",
-          "name": "BARA",
+          "id": "group/wiki-IN4MAL",
+          "name": "IN4MAL",
           "current": false
         },
         {
-          "id": "group/wiki-IN4MAL",
-          "name": "IN4MAL",
+          "id": "group/wiki-BARA",
+          "name": "BARA",
           "current": false
         },
         {
@@ -472853,13 +472853,13 @@
           "years": "2023-2024"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -483766,13 +483766,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
           "current": false
         },
         {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         }
       ],
@@ -484057,14 +484057,14 @@
       ],
       "groups": [
         {
-          "id": "group/W3WAY",
-          "name": "W3WAY",
-          "current": true
-        },
-        {
           "id": "group/wiki-WHIT3",
           "name": "WHIT3",
           "current": false
+        },
+        {
+          "id": "group/W3WAY",
+          "name": "W3WAY",
+          "current": true
         }
       ],
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/2/2c/W3WAY_Aoi_One_Way_Flight_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20260818141933",
@@ -484480,13 +484480,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-OKAY_Girl_Group",
-          "name": "OKAY Girl Group",
+          "id": "group/Aurora",
+          "name": "Aurora",
           "current": false
         },
         {
-          "id": "group/Aurora",
-          "name": "Aurora",
+          "id": "group/wiki-OKAY_Girl_Group",
+          "name": "OKAY Girl Group",
           "current": false
         }
       ],
@@ -486074,14 +486074,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-ALLART_BOYZ",
-          "name": "ALLART BOYZ",
-          "current": false
-        },
-        {
           "id": "group/wiki-GENUS",
           "name": "GENUS",
           "current": true
+        },
+        {
+          "id": "group/wiki-ALLART_BOYZ",
+          "name": "ALLART BOYZ",
+          "current": false
         }
       ],
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/ab/GENUS_Chaehoon_Rush_Mode_profile_photo_1.png/revision/latest/scale-to-width-down/500?cb=20260914134301",
@@ -486420,13 +486420,13 @@
           "current": false
         },
         {
-          "id": "group/Q5367557",
-          "name": "Shu-I",
+          "id": "group/wiki-ZEUS",
+          "name": "ZEUS",
           "current": false
         },
         {
-          "id": "group/wiki-ZEUS",
-          "name": "ZEUS",
+          "id": "group/Q5367557",
+          "name": "Shu-I",
           "current": false
         }
       ],
@@ -486619,13 +486619,13 @@
           "current": false
         },
         {
-          "id": "group/wiki-B.Crown",
-          "name": "B.Crown",
+          "id": "group/wiki-PURE",
+          "name": "PURE",
           "current": false
         },
         {
-          "id": "group/wiki-PURE",
-          "name": "PURE",
+          "id": "group/wiki-B.Crown",
+          "name": "B.Crown",
           "current": false
         }
       ],
@@ -488089,13 +488089,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-GMOST",
-          "name": "GMOST",
+          "id": "group/wiki-G2B",
+          "name": "G2B",
           "current": false
         },
         {
-          "id": "group/wiki-G2B",
-          "name": "G2B",
+          "id": "group/wiki-GMOST",
+          "name": "GMOST",
           "current": false
         }
       ],
@@ -488917,13 +488917,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S-N",
-          "name": "Leader'S N",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-N",
+          "name": "Leader'S N",
           "current": false
         }
       ],
@@ -489169,13 +489169,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-KIDOLS",
-          "name": "KIDOLS",
+          "id": "group/wiki-RE:KIDS_BLOOM",
+          "name": "RE:KIDS BLOOM",
           "current": false
         },
         {
-          "id": "group/wiki-RE:KIDS_BLOOM",
-          "name": "RE:KIDS BLOOM",
+          "id": "group/wiki-KIDOLS",
+          "name": "KIDOLS",
           "current": false
         }
       ],
@@ -489512,13 +489512,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Daystar_(group)",
-          "name": "Daystar",
+          "id": "group/wiki-On_Top",
+          "name": "On Top",
           "current": true
         },
         {
-          "id": "group/wiki-On_Top",
-          "name": "On Top",
+          "id": "group/wiki-Daystar_(group)",
+          "name": "Daystar",
           "current": true
         }
       ],
@@ -491111,11 +491111,6 @@
       ],
       "groups": [
         {
-          "id": "group/ZZBae",
-          "name": "ZZBae",
-          "current": false
-        },
-        {
           "id": "group/Flossom",
           "name": "Flossom",
           "current": false
@@ -491123,6 +491118,11 @@
         {
           "id": "group/Dimepiece",
           "name": "Dimepiece",
+          "current": false
+        },
+        {
+          "id": "group/ZZBae",
+          "name": "ZZBae",
           "current": false
         }
       ],
@@ -491495,13 +491495,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Someday_(group)",
-          "name": "Someday",
+          "id": "group/wiki-4MEN",
+          "name": "4MEN",
           "current": false
         },
         {
-          "id": "group/wiki-4MEN",
-          "name": "4MEN",
+          "id": "group/wiki-Someday_(group)",
+          "name": "Someday",
           "current": false
         }
       ],
@@ -491662,13 +491662,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Honeysh",
-          "name": "Honeysh",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         },
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Honeysh",
+          "name": "Honeysh",
           "current": false
         }
       ],
@@ -492696,13 +492696,13 @@
       ],
       "groups": [
         {
-          "id": "group/Berry-Chu",
-          "name": "Berry Chu",
+          "id": "group/SWAN",
+          "name": "SWAN",
           "current": false
         },
         {
-          "id": "group/SWAN",
-          "name": "SWAN",
+          "id": "group/Berry-Chu",
+          "name": "Berry Chu",
           "current": false
         }
       ],
@@ -494638,13 +494638,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-EASTONE",
-          "name": "EASTONE",
+          "id": "group/wiki-Hidden",
+          "name": "Hidden",
           "current": false
         },
         {
-          "id": "group/wiki-Hidden",
-          "name": "Hidden",
+          "id": "group/wiki-EASTONE",
+          "name": "EASTONE",
           "current": false
         }
       ],
@@ -495093,13 +495093,13 @@
           "current": false
         },
         {
-          "id": "group/Q5367557",
-          "name": "Shu-I",
+          "id": "group/wiki-ZEUS",
+          "name": "ZEUS",
           "current": false
         },
         {
-          "id": "group/wiki-ZEUS",
-          "name": "ZEUS",
+          "id": "group/Q5367557",
+          "name": "Shu-I",
           "current": false
         }
       ],
@@ -498140,11 +498140,6 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-GMOST",
-          "name": "GMOST",
-          "current": false
-        },
-        {
           "id": "group/wiki-G2B",
           "name": "G2B",
           "current": false
@@ -498152,6 +498147,11 @@
         {
           "id": "group/wiki-Zetta",
           "name": "Zetta",
+          "current": false
+        },
+        {
+          "id": "group/wiki-GMOST",
+          "name": "GMOST",
           "current": false
         }
       ],
@@ -498652,14 +498652,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Someday_(group)",
-          "name": "Someday",
-          "current": true
-        },
-        {
           "id": "group/wiki-4MEN",
           "name": "4MEN",
           "current": false
+        },
+        {
+          "id": "group/wiki-Someday_(group)",
+          "name": "Someday",
+          "current": true
         }
       ],
       "socials": {
@@ -498995,13 +498995,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Previous",
-          "name": "Previous",
+          "id": "group/wiki-G.IAM",
+          "name": "G.IAM",
           "current": false
         },
         {
-          "id": "group/wiki-G.IAM",
-          "name": "G.IAM",
+          "id": "group/wiki-Previous",
+          "name": "Previous",
           "current": false
         }
       ],
@@ -503792,13 +503792,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Little_Cheer_Girl",
-          "name": "Little Cheer Girl",
+          "id": "group/BellaMafia",
+          "name": "BellaMafia",
           "current": false
         },
         {
-          "id": "group/BellaMafia",
-          "name": "BellaMafia",
+          "id": "group/wiki-Little_Cheer_Girl",
+          "name": "Little Cheer Girl",
           "current": false
         }
       ],
@@ -504143,14 +504143,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-6_to_8",
-          "name": "6 to 8",
-          "current": true
-        },
-        {
           "id": "group/wiki-Monster_(duo)",
           "name": "Monster",
           "current": false
+        },
+        {
+          "id": "group/wiki-6_to_8",
+          "name": "6 to 8",
+          "current": true
         }
       ],
       "socials": {
@@ -504656,13 +504656,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-OFF_THE_CUFF",
-          "name": "OFF THE CUFF",
+          "id": "group/wiki-Kingdom_(2018_group)",
+          "name": "Kingdom",
           "current": false
         },
         {
-          "id": "group/wiki-Kingdom_(2018_group)",
-          "name": "Kingdom",
+          "id": "group/wiki-OFF_THE_CUFF",
+          "name": "OFF THE CUFF",
           "current": false
         }
       ],
@@ -505229,13 +505229,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-AIRPLANE_(group)",
-          "name": "AIRPLANE",
+          "id": "group/wiki-MADE_(group)",
+          "name": "MADE",
           "current": false
         },
         {
-          "id": "group/wiki-MADE_(group)",
-          "name": "MADE",
+          "id": "group/wiki-AIRPLANE_(group)",
+          "name": "AIRPLANE",
           "current": false
         }
       ],
@@ -506386,13 +506386,13 @@
       ],
       "groups": [
         {
-          "id": "group/Manito",
-          "name": "Manito",
+          "id": "group/The-Starz",
+          "name": "The Starz",
           "current": false
         },
         {
-          "id": "group/The-Starz",
-          "name": "The Starz",
+          "id": "group/Manito",
+          "name": "Manito",
           "current": false
         }
       ],
@@ -506641,13 +506641,13 @@
       ],
       "groups": [
         {
-          "id": "group/ICIA",
-          "name": "ICIA",
+          "id": "group/Blah-Blah",
+          "name": "Blah Blah",
           "current": false
         },
         {
-          "id": "group/Blah-Blah",
-          "name": "Blah Blah",
+          "id": "group/ICIA",
+          "name": "ICIA",
           "current": false
         }
       ],
@@ -506797,13 +506797,13 @@
           "current": false
         },
         {
-          "id": "group/Q486808",
-          "name": "N-Train",
+          "id": "group/wiki-Monster_(duo)",
+          "name": "Monster",
           "current": false
         },
         {
-          "id": "group/wiki-Monster_(duo)",
-          "name": "Monster",
+          "id": "group/Q486808",
+          "name": "N-Train",
           "current": false
         }
       ],
@@ -508800,11 +508800,6 @@
       ],
       "groups": [
         {
-          "id": "group/Q5367557",
-          "name": "Shu-I",
-          "current": false
-        },
-        {
           "id": "group/wiki-DDB",
           "name": "DDB",
           "current": false
@@ -508812,6 +508807,11 @@
         {
           "id": "group/wiki-ZEUS",
           "name": "ZEUS",
+          "current": false
+        },
+        {
+          "id": "group/Q5367557",
+          "name": "Shu-I",
           "current": false
         }
       ],
@@ -509059,13 +509059,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Girl_Hood",
-          "name": "Girl Hood",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         },
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Girl_Hood",
+          "name": "Girl Hood",
           "current": false
         }
       ],
@@ -509519,14 +509519,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Someday_(group)",
-          "name": "Someday",
-          "current": true
-        },
-        {
           "id": "group/Q24239404",
           "name": "Black Eyed Pilseung",
           "current": false
+        },
+        {
+          "id": "group/wiki-Someday_(group)",
+          "name": "Someday",
+          "current": true
         }
       ],
       "socials": {
@@ -510081,13 +510081,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Challenger_(group)",
-          "name": "Challenger",
+          "id": "group/wiki-M.Crown",
+          "name": "M.Crown",
           "current": false
         },
         {
-          "id": "group/wiki-M.Crown",
-          "name": "M.Crown",
+          "id": "group/wiki-Challenger_(group)",
+          "name": "Challenger",
           "current": false
         }
       ],
@@ -512613,13 +512613,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-LILAI",
-          "name": "LILAI",
+          "id": "group/wiki-Martini",
+          "name": "Martini",
           "current": false
         },
         {
-          "id": "group/wiki-Martini",
-          "name": "Martini",
+          "id": "group/wiki-LILAI",
+          "name": "LILAI",
           "current": false
         }
       ],
@@ -513503,13 +513503,13 @@
       ],
       "groups": [
         {
-          "id": "group/Q128499677",
-          "name": "Twi-Light",
+          "id": "group/wiki-20star",
+          "name": "20star",
           "current": false
         },
         {
-          "id": "group/wiki-20star",
-          "name": "20star",
+          "id": "group/Q128499677",
+          "name": "Twi-Light",
           "current": false
         }
       ],
@@ -514435,13 +514435,13 @@
           "current": false
         },
         {
-          "id": "group/wiki-B.Crown",
-          "name": "B.Crown",
+          "id": "group/wiki-PURE",
+          "name": "PURE",
           "current": false
         },
         {
-          "id": "group/wiki-PURE",
-          "name": "PURE",
+          "id": "group/wiki-B.Crown",
+          "name": "B.Crown",
           "current": false
         }
       ],
@@ -515217,13 +515217,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
           "current": false
         },
         {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         }
       ],
@@ -516926,14 +516926,14 @@
       ],
       "groups": [
         {
-          "id": "group/ANTARES",
-          "name": "ANTARES",
-          "current": true
-        },
-        {
           "id": "group/wiki-JN_boy_group",
           "name": "JN boy group",
           "current": false
+        },
+        {
+          "id": "group/ANTARES",
+          "name": "ANTARES",
+          "current": true
         }
       ],
       "socials": {
@@ -518336,13 +518336,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Honeysh",
-          "name": "Honeysh",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         },
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Honeysh",
+          "name": "Honeysh",
           "current": false
         }
       ],
@@ -518387,13 +518387,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Girl2School",
-          "name": "Girl2School",
+          "id": "group/Red-Sun",
+          "name": "Red Sun",
           "current": false
         },
         {
-          "id": "group/Red-Sun",
-          "name": "Red Sun",
+          "id": "group/wiki-Girl2School",
+          "name": "Girl2School",
           "current": false
         }
       ],
@@ -518631,13 +518631,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-RE:KIDS_HERO",
-          "name": "RE:KIDS HERO",
+          "id": "group/wiki-RE:KIDS_DREAM",
+          "name": "RE:KIDS DREAM",
           "current": false
         },
         {
-          "id": "group/wiki-RE:KIDS_DREAM",
-          "name": "RE:KIDS DREAM",
+          "id": "group/wiki-RE:KIDS_HERO",
+          "name": "RE:KIDS HERO",
           "current": false
         }
       ],
@@ -519959,13 +519959,13 @@
       ],
       "groups": [
         {
-          "id": "group/Q128499677",
-          "name": "Twi-Light",
+          "id": "group/wiki-20star",
+          "name": "20star",
           "current": false
         },
         {
-          "id": "group/wiki-20star",
-          "name": "20star",
+          "id": "group/Q128499677",
+          "name": "Twi-Light",
           "current": false
         }
       ],
@@ -550858,9 +550858,6 @@
           "start": "2005"
         },
         {
-          "name": "| current="
-        },
-        {
           "name": "DJ Clazzi"
         },
         {
@@ -550870,13 +550867,7 @@
           "name": "Horan"
         },
         {
-          "name": "|former="
-        },
-        {
           "name": "Christina Chu"
-        },
-        {
-          "name": "| sns="
         }
       ],
       "members": [
@@ -631220,7 +631211,7 @@
         "youtube": "https://www.youtube.com/@studio_usog"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/1/15/TDYA_group_official_photo_2.png/revision/latest/scale-to-width-down/500?cb=20250728084012",
-      "description": "TDYA (투데이야; also as TODAYA) was a four-member project girl group formed through Studio USOG's variety show Another Day of Debut Training in collaboration with South Korea's Ministry of Patriots and Veterans Affairs for the purpose of performing at a musical festival in honor of South Korea's 80th Liberation Day.",
+      "description": "TDYA (투데이야; also as TODAYA) was a four-member project girl group formed through Studio USOG's variety show Another Day of Debut Training in collaboration with South Korea's Ministry of Patriots and Veterans Affairs for the purpose of performing at a musical festival in honor of South…",
       "wins": 0,
       "rank": 1288,
       "sources": {
