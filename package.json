@@ -1,44 +1,37 @@
 {
-  "name": "@castdrian/kdapi",
-  "version": "0.6.14",
-  "type": "module",
-  "description": "kpop idol and group profiles dataset generator",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/castdrian/kdapi.git"
-  },
-  "files": [
-    "dist",
-    "data"
-  ],
-  "scripts": {
-    "scrape:debug": "bun src/cli.ts scrape -d -s 200 --delay 2000 --cache",
-    "scrape:prod": "bun src/cli.ts scrape --delay 1000 --batch-size 10 --force",
-    "scrape:cache-only": "bun src/cli.ts scrape --cache-only --delay 0 --batch-size 50",
-    "build": "bun build ./src/index.ts --outdir ./dist --target node && tsc --project tsconfig.build.json",
-    "prepublishOnly": "bun run build",
-    "test": "bun test",
-    "test:watch": "bun test --watch"
-  },
-  "devDependencies": {
-    "@types/uuid": "^11.0.0",
-    "bun-types": "latest",
-    "typescript": "^5.0.0"
-  },
-  "dependencies": {
-    "@biomejs/biome": "^2.0.4",
-    "cheerio": "^1.0.0",
-    "commander": "^14.0.0",
-    "date-fns": "^4.1.0",
-    "fuse.js": "^7.1.0",
-    "https-proxy-agent": "^7.0.5",
-    "undici": "^7.8.0",
-    "uuid": "^13.0.0",
-    "zod": "^4.0.14"
-  }
+	"name": "@castdrian/kdapi",
+	"version": "1.0.0",
+	"type": "module",
+	"description": "kpop idol and group dataset with fast multilingual search",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./dataset.json": "./data/dataset.json",
+		"./metadata.json": "./data/metadata.json"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/castdrian/kdapi.git"
+	},
+	"files": ["dist", "data/dataset.json", "data/metadata.json"],
+	"scripts": {
+		"dataset": "cargo run --release --quiet -- build",
+		"dataset:base": "cargo run --release --quiet -- base",
+		"build": "rm -rf dist && bun build ./src/index.ts --outdir ./dist --target node && tsc --project tsconfig.build.json",
+		"prepublishOnly": "bun run build",
+		"test": "bun test && cargo test --quiet",
+		"lint": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.0.4",
+		"bun-types": "latest",
+		"typescript": "^5.0.0"
+	}
 }

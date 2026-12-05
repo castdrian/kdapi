@@ -1,251 +1,146 @@
-// Types for K-pop idols and groups
+export type Gender = "female" | "male";
 
-//---------------------------
-// Enums and Types for better type safety
-//---------------------------
+export type GroupType = "girl" | "boy" | "coed";
 
-export enum BloodType {
-	A = "A",
-	B = "B",
-	O = "O",
-	AB = "AB",
+export interface Names {
+	korean?: string;
+	japanese?: string;
+	chinese?: string;
+	full?: string;
+	native?: string;
+	aliases?: string[];
 }
 
-export enum Status {
-	Active = "active",
-	Inactive = "inactive",
+export interface Country {
+	name: string;
+	code?: string;
 }
 
-export enum GroupType {
-	Girl = "girl",
-	Boy = "boy",
-	Coed = "coed",
-}
-
-//---------------------------
-// Shared base types
-//---------------------------
-
-export type SocialMedia = {
-	instagram?: string;
-	twitter?: string;
-	facebook?: string;
-	youtube?: string;
-	spotify?: string;
-	weibo?: string;
-	tiktok?: string;
-	vlive?: string;
-	fancafe?: string;
-	website?: string;
-};
-
-export type AttributeField = {
-	label: string;
-	value: string;
-	context?: string;
-};
-
-export type EntityStats = {
-	wins?: number;
-	pictures?: number;
-	videos?: number;
-	albums?: number;
-	views?: number;
-	favorites?: number;
-};
-
-export type FandomInfo = {
-	name?: string | null;
-	colors?: string[];
-	lightstick?: string | null;
-};
-
-export type Period = {
-	start: string;
+export interface Tenure {
+	name: string;
+	start?: string;
 	end?: string;
-};
+}
 
-export type CompanyInfo = {
-	current: string | null;
-	history: Array<{
-		name: string;
-		period: Period;
-	}>;
-};
+export interface Color {
+	name: string;
+	hex?: string;
+}
 
-export type IdolNames = {
-	stage: string;
-	korean: string | null;
-	japanese: string | null;
-	chinese: string | null;
-	full: string | null;
-	native: string | null;
-};
+export interface Fandom {
+	name?: string;
+	colors?: Color[];
+}
 
-export type GroupNames = {
-	stage: string | null;
-	korean: string | null;
-	japanese: string | null;
-	chinese: string | null;
-};
+export type SocialPlatform =
+	| "instagram"
+	| "x"
+	| "youtube"
+	| "tiktok"
+	| "spotify"
+	| "facebook"
+	| "weibo"
+	| "fancafe"
+	| "weverse"
+	| "soundcloud"
+	| "naver"
+	| "vlive"
+	| "website";
 
-//---------------------------
-// Additional types
-//---------------------------
+export type Socials = Partial<Record<SocialPlatform, string>>;
 
-export type GroupInfo = {
-	debutDate: string | null;
-	disbandmentDate: string | null;
-	names: GroupNames;
-	fandomName: string | null;
-};
+export interface Sources {
+	kpopping?: string;
+	wikidata?: string;
+}
 
-export type GroupMember = {
+export interface Membership {
 	id?: string;
 	name: string;
-	profileUrl: string;
-};
+	current: boolean;
+	years?: string;
+}
 
-export type MemberHistory = {
-	currentMembers: GroupMember[];
-	formerMembers: GroupMember[];
-};
-
-export type GroupActivity = {
+export interface Member {
 	id?: string;
 	name: string;
-	status: "current" | "former";
-	period?: Period;
-};
+	current: boolean;
+}
 
-export type PersonalInfo = {
-	mbti?: string;
-};
-
-export type PhysicalInfo = {
-	birthDate?: string;
-	bloodType?: BloodType;
-	heightCm?: number;
-	weightKg?: number;
-};
-
-export type CareerInfo = {
-	debutDate?: string;
-	activeYears: Period[];
-};
-
-export type IdolProfile = {
-	positions?: string[];
-	representativeColors?: string[];
-	languages?: string[];
-	education?: string[];
-	nicknames?: string[];
-	trainingPeriod?: string | null;
-	debutToFirstWin?: string[];
-	rankings?: string[];
-	categories?: string[];
-	zodiacSign?: string | null;
-};
-
-//---------------------------
-// Idol-specific types
-//---------------------------
+export interface GroupRef {
+	id?: string;
+	name: string;
+}
 
 export interface Idol {
 	id: string;
-	profileUrl: string;
-	imageUrl: string | null;
+	name: string;
+	names: Names;
+	gender?: Gender;
 	active: boolean;
-	status: Status;
-	company: CompanyInfo | null;
-	socialMedia?: SocialMedia;
-	names: IdolNames;
+	birthDate?: string;
+	deathDate?: string;
+	debutDate?: string;
+	activeYears?: string;
+	heightCm?: number;
+	weightKg?: number;
+	bloodType?: string;
+	mbti?: string;
+	zodiac?: string;
+	country?: Country;
+	hometown?: string;
+	companies?: Tenure[];
+	groups?: Membership[];
+	languages?: string[];
+	education?: string[];
+	trainingPeriod?: string;
+	representativeColors?: Color[];
+	fandom?: Fandom;
+	socials?: Socials;
+	imageUrl?: string;
 	description?: string;
-	country?: {
-		name: string;
-		code: string;
-	};
-	physicalInfo?: PhysicalInfo;
-	personalInfo?: PersonalInfo;
-	careerInfo?: CareerInfo;
-	groups?: GroupActivity[];
-	stats?: EntityStats;
-	profile?: IdolProfile;
-	fandom?: FandomInfo;
-	tags?: string[];
-	extraFields?: AttributeField[];
+	rank?: number;
+	sources: Sources;
 }
-
-//---------------------------
-// Group-specific types
-//---------------------------
 
 export interface Group {
 	id: string;
-	type: GroupType;
-	profileUrl: string;
-	imageUrl: string;
+	name: string;
+	names: Names;
+	type?: GroupType;
 	active: boolean;
-	status: Status;
-	company: CompanyInfo | null;
-	socialMedia?: SocialMedia;
-	memberHistory: MemberHistory;
-	groupInfo: GroupInfo;
-	stats?: EntityStats;
-	fandom?: FandomInfo;
-	country?: {
-		name: string;
-		code?: string;
-	};
-	profile?: GroupProfile;
-	tags?: string[];
-	extraFields?: AttributeField[];
+	debutDate?: string;
+	disbandDate?: string;
+	activeYears?: string;
+	country?: Country;
+	companies?: Tenure[];
+	members?: Member[];
+	parent?: GroupRef;
+	subunits?: GroupRef[];
+	fandom?: Fandom;
+	socials?: Socials;
+	imageUrl?: string;
+	description?: string;
+	wins?: number;
+	rank?: number;
+	sources: Sources;
 }
 
-export type GroupProfile = {
-	mainGroup?: string | null;
-	subgroups?: string[];
-	representativeColors?: string[];
-	mostPopularMember?: string | null;
-	debutToFirstWin?: string | null;
-	aliases?: string[];
-};
+export interface Dataset {
+	schema: number;
+	generatedAt: string;
+	idols: Idol[];
+	groups: Group[];
+}
 
-//---------------------------
-// Dataset type
-//---------------------------
+export type EntityType = "idol" | "group";
 
-export type DataSet = {
-	femaleIdols: Idol[];
-	maleIdols: Idol[];
-	girlGroups: Group[];
-	boyGroups: Group[];
-	coedGroups: Group[];
-};
+export type SearchResult =
+	| { type: "idol"; item: Idol; score: number }
+	| { type: "group"; item: Group; score: number };
 
-//---------------------------
-// Search-related types
-//---------------------------
-
-export type SearchResult = {
-	type: "idol" | "group";
-	item: Idol | Group;
-	score: number;
-};
-
-export type SearchOptions = {
-	type?: "idol" | "group";
+export interface SearchOptions {
+	type?: EntityType | "all";
 	limit?: number;
-	threshold?: number;
-};
-
-export type GroupsData = {
-	girlGroups: Group[];
-	boyGroups: Group[];
-	coedGroups: Group[];
-};
-
-export type IdolsData = {
-	femaleIdols: Idol[];
-	maleIdols: Idol[];
-};
+	includeMembers?: boolean;
+}

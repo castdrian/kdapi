@@ -1,95 +1,131 @@
-name: Release
+name: Dataset
 
 on:
-  push:
-    branches:
-      - main
   schedule:
-    - cron: '0 0 1 * *'
+    - cron: "0 6 * * 1"
+  push:
+    branches: [dev]
+  pull_request:
   workflow_dispatch:
     inputs:
-      skip_scrape:
-        description: 'Skip scraping and just publish current version'
-        type: boolean
-        default: false
       force_release:
-        description: 'Force release even if no changes'
+        description: Publish even if the dataset did not change
         type: boolean
         default: false
 
+concurrency:
+  group: dataset-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  release:
+  test:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/cache/
+          sparse-checkout-cone-mode: false
+
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - run: bun install --frozen-lockfile
+      - run: cargo clippy --release -- -D warnings
+      - run: cargo test --release
+      - run: bun test
+      - run: bun run build
+
+  release:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
       packages: write
-    
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/cache/
+          sparse-checkout-cone-mode: false
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v5
         with:
-          bun-version: latest
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@castdrian"
 
-      - name: Install dependencies
-        run: bun install
+      - run: bun install --frozen-lockfile
 
-      - name: Check if current version is released
-        id: check_release
+      - name: Build dataset
+        run: cargo run --release --quiet -- build --snapshot wikidata.json
+
+      - name: Verify dataset
+        run: bun test
+
+      - name: Decide release
+        id: decide
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force_release == true }}
         run: |
-          VERSION=$(jq -r .version package.json)
-          if gh release view v$VERSION &>/dev/null; then
-            echo "version_exists=true" >> $GITHUB_OUTPUT
+          version=$(jq -r .version package.json)
+          if npm view "@castdrian/kdapi@$version" version >/dev/null 2>&1; then
+            published=true
           else
-            echo "version_exists=false" >> $GITHUB_OUTPUT
+            published=false
           fi
+          if git diff --quiet -- data/; then
+            changed=false
+          else
+            changed=true
+          fi
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" = true ] || [ "$published" = false ] || [ "$FORCE" = true ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat data/metadata.json
+
+      - name: Bump version and commit dataset
+        if: steps.decide.outputs.release == 'true' && (steps.decide.outputs.published == 'true' || steps.decide.outputs.changed == 'true')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "${{ steps.decide.outputs.published }}" = true ]; then
+            npm version patch --no-git-tag-version
+          fi
+          version=$(jq -r .version package.json)
+          git add data/dataset.json data/metadata.json package.json
+          git commit -m "chore: update dataset to $version [skip ci]"
+          git push
+
+      - name: Publish package
+        if: steps.decide.outputs.release == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+
+      - name: Create release
+        if: steps.decide.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Scrape for updates
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.skip_scrape != 'true') }}
-        id: scrape
         run: |
-          bun run scrape:prod
-          
-          if git diff --quiet data/; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Bump version and commit
-        if: |
-          steps.scrape.outputs.has_changes == 'true' ||
-          (github.event_name == 'workflow_dispatch' && inputs.force_release == 'true')
-        run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-          
-          # Bump patch version
-          VERSION=$(jq -r .version package.json)
-          MAJOR=$(echo $VERSION | cut -d. -f1)
-          MINOR=$(echo $VERSION | cut -d. -f2)
-          PATCH=$(echo $VERSION | cut -d. -f3)
-          NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
-          
-          # Update version in package.json
-          jq ".version = \"$NEW_VERSION\"" package.json > temp.json && mv temp.json package.json
-          
-          git add data/ package.json
-          git commit -m "chore: update dataset to version $NEW_VERSION"
-          git tag "v$NEW_VERSION"
-          git push --follow-tags
-
-      - name: Publish to GitHub Packages
-        if: |
-          steps.scrape.outputs.has_changes == 'true' ||
-          steps.check_release.outputs.version_exists == 'false' ||
-          (github.event_name == 'workflow_dispatch' && inputs.force_release == 'true')
-        run: |
-          bun publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version=$(jq -r .version package.json)
+          gh release create "v$version" data/dataset.json data/metadata.json \
+            --target "$(git rev-parse HEAD)" \
+            --title "v$version" \
+            --notes "$(jq -r '"\(.idols.total) idols, \(.groups.total) groups. Wikidata fetched \(.wikidataFetchedAt)."' data/metadata.json)"

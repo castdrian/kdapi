@@ -1,35 +1,23 @@
 {
-  "lastUpdated": "2026-12-01T13:10:50.903Z",
-  "version": "0.1.0",
-  "coverage": {
-    "startDate": "1933-01-01",
-    "endDate": "2026-12-01"
+  "schema": 1,
+  "generatedAt": "2026-12-05T19:35:37Z",
+  "wikidataFetchedAt": "2026-12-05T19:27:35Z",
+  "kpoppingSnapshot": "2025-09-29",
+  "idols": {
+    "total": 8941,
+    "female": 5255,
+    "male": 3686,
+    "active": 7773,
+    "kpopping": 8706,
+    "wikidata": 2207
   },
-  "stats": {
-    "groups": {
-      "total": 3115,
-      "active": {
-        "girl": 850,
-        "boy": 825,
-        "coed": 692
-      },
-      "disbanded": {
-        "girl": 488,
-        "boy": 200,
-        "coed": 60
-      }
-    },
-    "idols": {
-      "total": 10765,
-      "active": {
-        "female": 5310,
-        "male": 4321
-      },
-      "inactive": {
-        "female": 775,
-        "male": 359
-      }
-    },
-    "total": 13880
+  "groups": {
+    "total": 1865,
+    "girl": 1036,
+    "boy": 680,
+    "coed": 116,
+    "active": 1009,
+    "kpopping": 1663,
+    "wikidata": 903
   }
 }
