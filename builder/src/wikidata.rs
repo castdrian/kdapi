@@ -10,7 +10,9 @@ const ENDPOINT: &str = "https://query.wikidata.org/sparql";
 const USER_AGENT: &str = "kdapi/1.0 (https://github.com/castdrian/kdapi)";
 const ENTITY_BATCH: usize = 50;
 const API: &str = "https://www.wikidata.org/w/api.php";
-const PARALLEL_QUERIES: usize = 4;
+const PARALLEL_QUERIES: usize = 2;
+const ATTEMPTS: u32 = 10;
+const MAX_DELAY: Duration = Duration::from_secs(60);
 
 pub const GIRL_GROUP: &str = "Q641066";
 pub const BOY_BAND: &str = "Q216337";
@@ -70,7 +72,7 @@ impl Client {
 
     fn query(&self, sparql: &str) -> Result<Vec<Row>> {
         let mut delay = Duration::from_secs(2);
-        for attempt in 1..=6 {
+        for attempt in 1..=ATTEMPTS {
             let response = self
                 .http
                 .post(ENDPOINT)
@@ -99,7 +101,7 @@ impl Client {
                     sleep(delay);
                 }
             }
-            delay *= 2;
+            delay = (delay * 2).min(MAX_DELAY);
         }
         bail!("wikidata query kept failing")
     }
@@ -114,17 +116,16 @@ impl Client {
             ("languagefallback", "0"),
             ("format", "json"),
             ("formatversion", "2"),
-            ("maxlag", "5"),
         ];
         let mut delay = Duration::from_secs(2);
-        for attempt in 1..=6 {
+        for attempt in 1..=ATTEMPTS {
             match self.http.get(API).query(&params).send() {
                 Ok(r) if r.status().is_success() => {
                     let json: Value = r.json()?;
                     if json["error"]["code"] == "maxlag" {
                         eprintln!("wikidata api lagging (attempt {attempt})");
                         sleep(delay);
-                        delay *= 2;
+                        delay = (delay * 2).min(MAX_DELAY);
                         continue;
                     }
                     if let Some(error) = json.get("error") {
@@ -141,7 +142,7 @@ impl Client {
                 Err(e) => eprintln!("wikidata api request failed (attempt {attempt}): {e}"),
             }
             sleep(delay);
-            delay *= 2;
+            delay = (delay * 2).min(MAX_DELAY);
         }
         bail!("wikidata api kept failing")
     }
