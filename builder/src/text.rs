@@ -133,6 +133,7 @@ pub fn social_key(url: &str) -> Option<(&'static str, String)> {
         h if h.ends_with("youtube.com") || h == "youtu.be" => "youtube",
         h if h.ends_with("tiktok.com") => "tiktok",
         h if h.ends_with("spotify.com") => "spotify",
+        h if h.ends_with("deezer.com") => "deezer",
         h if h.ends_with("facebook.com") => "facebook",
         h if h.starts_with("weibo.") => "weibo",
         h if h.ends_with("cafe.daum.net") => "fancafe",

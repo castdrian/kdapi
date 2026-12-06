@@ -309,11 +309,12 @@ const DATE_PROPERTIES: [(&str, &str); 4] = [
     ("P571", "inception"),
     ("P576", "dissolved"),
 ];
-const STRING_PROPERTIES: [(&str, &str); 8] = [
+const STRING_PROPERTIES: [(&str, &str); 9] = [
     ("P2003", "instagram"),
     ("P2002", "x"),
     ("P2397", "youtube"),
     ("P1902", "spotify"),
+    ("P2722", "deezer"),
     ("P7085", "tiktok"),
     ("P856", "website"),
     ("P18", "image"),

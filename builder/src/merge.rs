@@ -167,6 +167,7 @@ fn socials_from(entity: &Entity) -> Socials {
         ("x", "https://x.com/{}"),
         ("tiktok", "https://www.tiktok.com/@{}"),
         ("spotify", "https://open.spotify.com/artist/{}"),
+        ("deezer", "https://www.deezer.com/artist/{}"),
         ("youtube", "https://www.youtube.com/channel/{}"),
     ];
     for (key, template) in templates {

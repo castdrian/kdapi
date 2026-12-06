@@ -38,6 +38,7 @@ export type SocialPlatform =
 	| "youtube"
 	| "tiktok"
 	| "spotify"
+	| "deezer"
 	| "facebook"
 	| "weibo"
 	| "fancafe"

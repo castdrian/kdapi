@@ -1,4 +1,5 @@
 mod bio;
+mod deezer;
 mod enrich;
 mod fandom;
 mod kpopping;
@@ -6,7 +7,6 @@ mod kprofiles;
 mod merge;
 mod model;
 mod quality;
-mod spotify;
 mod supplement;
 mod text;
 mod validate;
@@ -62,7 +62,7 @@ enum Command {
         #[arg(long)]
         kprofiles: Option<PathBuf>,
         #[arg(long)]
-        spotify: Option<PathBuf>,
+        deezer: Option<PathBuf>,
         #[arg(long, default_value = "data/dataset.json")]
         out: PathBuf,
         #[arg(long, default_value = "data/metadata.json")]
@@ -229,18 +229,29 @@ fn cached<T: Serialize + serde::de::DeserializeOwned>(
     }
 }
 
-fn spotify_snapshot(path: Option<&Path>, dataset: &Dataset) -> Result<Option<spotify::Snapshot>> {
+fn deezer_snapshot(
+    path: Option<&Path>,
+    dataset: &Dataset,
+    released: &Path,
+) -> Result<Option<deezer::Snapshot>> {
     if let Some(path) = path.filter(|p| p.exists()) {
         return read_json(path).map(Some);
     }
-    let fetched = spotify::fetch(
-        &spotify::wanted_artists(dataset),
-        &spotify::wanted_searches(dataset),
-    )?;
-    if let (Some(path), Some(snapshot)) = (path, &fetched) {
-        write_json(path, snapshot)?;
+    let previous = read_json::<Dataset>(released)
+        .map(|d| deezer::from_dataset(&d))
+        .unwrap_or_default();
+    match deezer::fetch(&deezer::wanted(dataset), &previous) {
+        Ok(snapshot) => {
+            if let Some(path) = path {
+                write_json(path, &snapshot)?;
+            }
+            Ok(Some(snapshot))
+        }
+        Err(e) => {
+            eprintln!("deezer: keeping the last release's photos, {e:#}");
+            Ok(Some(previous))
+        }
     }
-    Ok(fetched)
 }
 
 struct Inputs<'a> {
@@ -248,7 +259,7 @@ struct Inputs<'a> {
     snapshot: Option<&'a Path>,
     fandom: Option<&'a Path>,
     kprofiles: Option<&'a Path>,
-    spotify: Option<&'a Path>,
+    deezer: Option<&'a Path>,
     out: &'a Path,
     metadata: &'a Path,
     quality: &'a Path,
@@ -293,11 +304,10 @@ fn build(inputs: Inputs) -> Result<()> {
         dataset.groups.len()
     );
 
-    let spotify_photos = spotify_snapshot(inputs.spotify, &dataset)?;
-    if let Some(snapshot) = &spotify_photos {
+    if let Some(snapshot) = deezer_snapshot(inputs.deezer, &dataset, inputs.out)? {
         eprintln!(
-            "spotify filled {} photos",
-            spotify::apply(&mut dataset, snapshot)
+            "deezer filled {} photos",
+            deezer::apply(&mut dataset, &snapshot)
         );
     }
 
@@ -372,7 +382,7 @@ fn main() -> Result<()> {
             snapshot,
             fandom,
             kprofiles,
-            spotify,
+            deezer,
             out,
             metadata,
             quality,
@@ -381,7 +391,7 @@ fn main() -> Result<()> {
             snapshot: snapshot.as_deref(),
             fandom: fandom.as_deref(),
             kprofiles: kprofiles.as_deref(),
-            spotify: spotify.as_deref(),
+            deezer: deezer.as_deref(),
             out: &out,
             metadata: &metadata,
             quality: &quality,
