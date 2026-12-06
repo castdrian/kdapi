@@ -6,6 +6,50 @@ const FUZZY_WHEN_FEWER_THAN = 5;
 const TOKEN_PENALTY = 0.5;
 const ALIAS_PENALTY = 0.5;
 const CONTEXT_PENALTY: Record<EntityType, number> = { idol: 1, group: 2 };
+const BROWSE_SCORE = 1;
+const YEAR = /^(19[89]\d|20[0-4]\d)$/;
+const COMPANY_SUFFIX =
+	/(entertainment|ent|music|inc|co|corp|corporation|company|label|labels)$/;
+
+export function companyKey(name: string): string {
+	const normalized = normalize(name);
+	const stripped = normalized.replace(COMPANY_SUFFIX, "");
+	return stripped.length >= 2 ? stripped : normalized;
+}
+
+export interface QueryFilters {
+	text: string;
+	agency?: string;
+	year?: string;
+}
+
+export function parseFilters(query: string): QueryFilters {
+	const filters: QueryFilters = { text: "" };
+	const words: string[] = [];
+	for (const word of query.trim().split(/\s+/)) {
+		const [key, ...rest] = word.split(":");
+		const value = rest.join(":");
+		if (value && /^(agency|company|label)$/i.test(key ?? "")) {
+			filters.agency = companyKey(value);
+		} else if (value && /^(debut|year)$/i.test(key ?? "") && YEAR.test(value)) {
+			filters.year = value;
+		} else if (YEAR.test(word)) {
+			filters.year = word;
+		} else if (word) {
+			words.push(word);
+		}
+	}
+	filters.text = words.join(" ");
+	return filters;
+}
+
+function currentCompanyKeys(item: Idol | Group): string[] {
+	const companies = item.companies ?? [];
+	const current = companies.filter((c) => !c.end);
+	return unique((current.length ? current : companies).map((c) => c.name)).map(
+		companyKey,
+	);
+}
 
 export function normalize(text: string): string {
 	return text
@@ -95,6 +139,8 @@ interface IndexEntry {
 	keys: string[];
 	aliases: string[];
 	context: string[];
+	companies: string[];
+	debutYear?: string;
 	popularity: number;
 	order: number;
 }
@@ -123,6 +169,8 @@ function idolEntry(idol: Idol): IndexEntry {
 		]),
 		aliases: unique(idol.names.aliases ?? []),
 		context: unique((idol.groups ?? []).map((g) => g.name)),
+		companies: currentCompanyKeys(idol),
+		debutYear: idol.debutDate?.slice(0, 4),
 		popularity: idol.rank ?? Number.MAX_SAFE_INTEGER,
 		order: 0,
 	};
@@ -140,6 +188,8 @@ function groupEntry(group: Group): IndexEntry {
 		]),
 		aliases: unique(group.names.aliases ?? []),
 		context: unique((group.members ?? []).map((m) => m.name)),
+		companies: currentCompanyKeys(group),
+		debutYear: group.debutDate?.slice(0, 4),
 		popularity: group.rank ?? Number.MAX_SAFE_INTEGER,
 		order: 0,
 	};
@@ -169,6 +219,7 @@ export class SearchIndex {
 	private readonly entries: IndexEntry[];
 	private readonly memberIds = new Map<string, string[]>();
 	private readonly entryById = new Map<string, IndexEntry>();
+	private readonly companyKeys = new Set<string>();
 
 	constructor(idols: readonly Idol[], groups: readonly Group[]) {
 		this.entries = [...groups.map(groupEntry), ...idols.map(idolEntry)];
@@ -182,7 +233,10 @@ export class SearchIndex {
 			.forEach((entry, position) => {
 				entry.order = position;
 			});
-		for (const entry of this.entries) this.entryById.set(entry.item.id, entry);
+		for (const entry of this.entries) {
+			this.entryById.set(entry.item.id, entry);
+			for (const key of entry.companies) this.companyKeys.add(key);
+		}
 		for (const group of groups) {
 			const ids = (group.members ?? [])
 				.filter((m) => m.current && m.id)
@@ -210,6 +264,62 @@ export class SearchIndex {
 	}
 
 	search(
+		query: string,
+		type: EntityType | "all",
+		limit: number,
+		includeMembers: boolean,
+	): SearchResult[] {
+		const filters = this.withImpliedAgency(parseFilters(query));
+		if (filters.agency === undefined && filters.year === undefined) {
+			return this.byName(query, type, limit, includeMembers);
+		}
+		const matches = (entry: IndexEntry) =>
+			(filters.agency === undefined ||
+				entry.companies.includes(filters.agency)) &&
+			(filters.year === undefined || entry.debutYear === filters.year);
+		const filtered = filters.text
+			? this.byName(filters.text, type, Number.MAX_SAFE_INTEGER, false)
+					.filter((result) => {
+						const entry = this.entryById.get(result.item.id);
+						return entry !== undefined && matches(entry);
+					})
+					.slice(0, limit)
+			: this.browse(type, limit, matches);
+		return filtered.length
+			? filtered
+			: this.byName(query, type, limit, includeMembers);
+	}
+
+	private withImpliedAgency(filters: QueryFilters): QueryFilters {
+		if (filters.agency !== undefined || !filters.text) return filters;
+		const key = companyKey(filters.text);
+		if (!this.companyKeys.has(key)) return filters;
+		const whole = normalize(filters.text);
+		const namedExactly = this.entries.some(
+			(entry) => entryScore(entry, whole, false) === 0,
+		);
+		return namedExactly ? filters : { ...filters, agency: key, text: "" };
+	}
+
+	private browse(
+		type: EntityType | "all",
+		limit: number,
+		matches: (entry: IndexEntry) => boolean,
+	): SearchResult[] {
+		return this.entries
+			.filter(
+				(entry) => (type === "all" || entry.type === type) && matches(entry),
+			)
+			.sort(
+				(a, b) =>
+					Number(a.type === "idol") - Number(b.type === "idol") ||
+					a.order - b.order,
+			)
+			.slice(0, limit)
+			.map((entry) => toResult(entry, BROWSE_SCORE));
+	}
+
+	private byName(
 		query: string,
 		type: EntityType | "all",
 		limit: number,
@@ -244,10 +354,12 @@ export class SearchIndex {
 		return [...scores]
 			.sort(([a, scoreA], [b, scoreB]) => scoreA - scoreB || a.order - b.order)
 			.slice(0, limit)
-			.map(([entry, score]) =>
-				entry.type === "idol"
-					? { type: "idol", item: entry.item as Idol, score }
-					: { type: "group", item: entry.item as Group, score },
-			);
+			.map(([entry, score]) => toResult(entry, score));
 	}
+}
+
+function toResult(entry: IndexEntry, score: number): SearchResult {
+	return entry.type === "idol"
+		? { type: "idol", item: entry.item as Idol, score }
+		: { type: "group", item: entry.item as Group, score };
 }

@@ -7,6 +7,7 @@ import {
 	isIdol,
 	kdapi,
 	normalize,
+	parseFilters,
 	search,
 } from "../src/index";
 
@@ -114,6 +115,47 @@ describe("search", () => {
 		expect(search("")).toEqual([]);
 		expect(search("  ")).toEqual([]);
 		expect(search("!!")).toEqual([]);
+	});
+});
+
+describe("filters", () => {
+	test("reads agency and debut year from the query", () => {
+		expect(parseFilters("agency:Starship 2021 ive")).toEqual({
+			text: "ive",
+			agency: "starship",
+			year: "2021",
+		});
+		expect(parseFilters("debut:2015 twice")).toEqual({
+			text: "twice",
+			year: "2015",
+		});
+	});
+
+	test("lists acts of an agency when the query names one", () => {
+		const results = search("starship", { limit: 10 });
+		expect(results.map((r) => r.item.name)).toContain("IVE");
+		expect(
+			results.every((r) =>
+				(r.item.companies ?? []).some((c) =>
+					normalize(c.name).startsWith("starship"),
+				),
+			),
+		).toBe(true);
+	});
+
+	test("narrows by debut year", () => {
+		const results = search("2021", { type: "group", limit: 25 });
+		expect(results.map((r) => r.item.name)).toContain("IVE");
+		expect(results.every((r) => r.item.debutDate?.startsWith("2021"))).toBe(
+			true,
+		);
+		expect(names("jyp 2021", 1)).toEqual(["Xdinary Heroes"]);
+	});
+
+	test("keeps exact names ahead of agencies", () => {
+		const [first] = search("ive");
+		expect(first?.item.name).toBe("IVE");
+		expect(first?.score).toBe(0);
 	});
 });
 

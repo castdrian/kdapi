@@ -5,6 +5,8 @@ mod kpopping;
 mod kprofiles;
 mod merge;
 mod model;
+mod quality;
+mod spotify;
 mod supplement;
 mod text;
 mod validate;
@@ -59,10 +61,14 @@ enum Command {
         fandom: Option<PathBuf>,
         #[arg(long)]
         kprofiles: Option<PathBuf>,
+        #[arg(long)]
+        spotify: Option<PathBuf>,
         #[arg(long, default_value = "data/dataset.json")]
         out: PathBuf,
         #[arg(long, default_value = "data/metadata.json")]
         metadata: PathBuf,
+        #[arg(long, default_value = "quality.json")]
+        quality: PathBuf,
     },
 }
 
@@ -223,13 +229,29 @@ fn cached<T: Serialize + serde::de::DeserializeOwned>(
     }
 }
 
+fn spotify_snapshot(path: Option<&Path>, dataset: &Dataset) -> Result<Option<spotify::Snapshot>> {
+    if let Some(path) = path.filter(|p| p.exists()) {
+        return read_json(path).map(Some);
+    }
+    let fetched = spotify::fetch(
+        &spotify::wanted_artists(dataset),
+        &spotify::wanted_searches(dataset),
+    )?;
+    if let (Some(path), Some(snapshot)) = (path, &fetched) {
+        write_json(path, snapshot)?;
+    }
+    Ok(fetched)
+}
+
 struct Inputs<'a> {
     base: &'a Path,
     snapshot: Option<&'a Path>,
     fandom: Option<&'a Path>,
     kprofiles: Option<&'a Path>,
+    spotify: Option<&'a Path>,
     out: &'a Path,
     metadata: &'a Path,
+    quality: &'a Path,
 }
 
 fn build(inputs: Inputs) -> Result<()> {
@@ -262,14 +284,27 @@ fn build(inputs: Inputs) -> Result<()> {
     };
     let (mut dataset, report) = merge::merge(base, &snapshot, &fandom, &kprofiles);
     let repaired = validate::validate(&mut dataset, &limits)?;
+    let repeated_members = quality::tidy_members(&mut dataset);
     eprintln!("{report:#?}");
+    eprintln!("removed {repeated_members} repeated members");
     eprintln!(
         "repaired {repaired} references, {} idols, {} groups",
         dataset.idols.len(),
         dataset.groups.len()
     );
 
+    let spotify_photos = spotify_snapshot(inputs.spotify, &dataset)?;
+    if let Some(snapshot) = &spotify_photos {
+        eprintln!(
+            "spotify filled {} photos",
+            spotify::apply(&mut dataset, snapshot)
+        );
+    }
+
     let (out, metadata_path) = (inputs.out, inputs.metadata);
+    let quality = quality::report(&dataset, &snapshot, &fandom);
+    eprintln!("quality: {:?}", quality.summary);
+    write_json(inputs.quality, &quality)?;
     if same_content(out, &dataset) {
         eprintln!("dataset unchanged in {:.1?}", started.elapsed());
         return Ok(());
@@ -337,15 +372,19 @@ fn main() -> Result<()> {
             snapshot,
             fandom,
             kprofiles,
+            spotify,
             out,
             metadata,
+            quality,
         } => build(Inputs {
             base: &base,
             snapshot: snapshot.as_deref(),
             fandom: fandom.as_deref(),
             kprofiles: kprofiles.as_deref(),
+            spotify: spotify.as_deref(),
             out: &out,
             metadata: &metadata,
+            quality: &quality,
         })?,
     }
     Ok(())

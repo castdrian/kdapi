@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { normalize, SearchIndex } from "./search";
+import { companyKey, normalize, parseFilters, SearchIndex } from "./search";
 import type {
 	Dataset,
 	Group,
@@ -94,5 +94,6 @@ export function isGroup(item: Idol | Group): item is Group {
 	return item.id.startsWith("group/");
 }
 
+export type { QueryFilters } from "./search";
 export type * from "./types";
-export { normalize };
+export { companyKey, normalize, parseFilters };

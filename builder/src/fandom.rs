@@ -309,6 +309,10 @@ fn field<'a>(page: &'a Page, keys: &[&str]) -> Option<&'a String> {
     keys.iter().find_map(|k| page.fields.get(*k))
 }
 
+pub fn birth_date(page: &Page) -> Option<String> {
+    text_field(page, &["birth_date"]).and_then(|d| parse_date(&d))
+}
+
 fn text_field(page: &Page, keys: &[&str]) -> Option<String> {
     field(page, keys)
         .map(|v| plain(v))
@@ -613,7 +617,7 @@ pub fn to_idol(page: &Page) -> Idol {
             _ => None,
         },
         active: death_date.is_none() && active_from_years(years.as_deref()).unwrap_or(true),
-        birth_date: text_field(page, &["birth_date"]).and_then(|d| parse_date(&d)),
+        birth_date: birth_date(page),
         death_date,
         debut_date: earliest(
             ["group_debut", "solo_debut", "debut"]
