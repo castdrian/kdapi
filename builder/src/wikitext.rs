@@ -110,11 +110,9 @@ pub fn intro(text: &str, after: usize) -> Option<String> {
 }
 
 static COMMENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?s)<!--.*?-->").unwrap());
-static REF: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?is)<ref[^>/]*/>|<ref[^>]*>.*?</ref>").unwrap()
-});
-static INNER_TEMPLATE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\{\{([^{}]*)\}\}").unwrap());
+static REF: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?is)<ref[^>/]*/>|<ref[^>]*>.*?</ref>").unwrap());
+static INNER_TEMPLATE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\{\{([^{}]*)\}\}").unwrap());
 static LINK: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]").unwrap());
 static LINK_TARGET: LazyLock<Regex> =
@@ -194,7 +192,12 @@ pub fn raw_lines(value: &str) -> Vec<String> {
     BREAK
         .replace_all(&without_refs, "\n")
         .lines()
-        .map(|line| line.trim().trim_start_matches(['*', '#', ':', ' ']).trim().to_string())
+        .map(|line| {
+            line.trim()
+                .trim_start_matches(['*', '#', ':', ' '])
+                .trim()
+                .to_string()
+        })
         .filter(|line| !line.is_empty())
         .collect()
 }

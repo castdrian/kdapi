@@ -53,6 +53,7 @@ export interface Sources {
 	kpopping?: string;
 	wikidata?: string;
 	fandom?: string;
+	kprofiles?: string;
 }
 
 export interface Membership {
@@ -92,6 +93,7 @@ export interface Idol {
 	hometown?: string;
 	companies?: Tenure[];
 	groups?: Membership[];
+	positions?: string[];
 	languages?: string[];
 	education?: string[];
 	trainingPeriod?: string;

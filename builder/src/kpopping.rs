@@ -349,6 +349,7 @@ pub fn parse_idol(doc: &Html, url: &str) -> Option<Idol> {
         hometown: None,
         companies: Vec::new(),
         groups: Vec::new(),
+        positions: Vec::new(),
         languages: Vec::new(),
         education: Vec::new(),
         training_period: None,
@@ -362,6 +363,7 @@ pub fn parse_idol(doc: &Html, url: &str) -> Option<Idol> {
             kpopping: Some(url.to_string()),
             wikidata: None,
             fandom: None,
+            kprofiles: None,
         },
     };
     native_names(doc, &mut idol.names);
@@ -463,6 +465,7 @@ pub fn parse_group(doc: &Html, url: &str) -> Option<Group> {
             kpopping: Some(url.to_string()),
             wikidata: None,
             fandom: None,
+            kprofiles: None,
         },
     };
     native_names(doc, &mut group.names);

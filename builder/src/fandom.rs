@@ -2,7 +2,7 @@ use crate::model::{
     Color, Country, Fandom, Gender, Group, GroupType, Idol, Member, Names, Socials, Sources, Tenure,
 };
 use crate::text::{clean, parse_cm, parse_date, parse_kg, parse_period};
-use crate::wikitext::{TemplateCall, infobox, intro, linked, lines, plain, raw_lines, templates};
+use crate::wikitext::{TemplateCall, infobox, intro, lines, linked, plain, raw_lines, templates};
 use anyhow::{Result, bail};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -378,7 +378,11 @@ fn split_outside_groups(line: &str) -> Vec<&str> {
         }
     }
     parts.push(&line[last..]);
-    parts.into_iter().map(str::trim).filter(|p| !p.is_empty()).collect()
+    parts
+        .into_iter()
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .collect()
 }
 
 fn tenures(value: &str) -> Vec<Tenure> {
@@ -455,7 +459,10 @@ fn social_url(call: &TemplateCall) -> Option<(&'static str, String)> {
         "tiktok" => ("tiktok", format!("https://www.tiktok.com/@{handle}")),
         "facebook" => ("facebook", format!("https://www.facebook.com/{handle}")),
         "weibo" => ("weibo", format!("https://weibo.com/{handle}")),
-        "spotify" => ("spotify", format!("https://open.spotify.com/artist/{handle}")),
+        "spotify" => (
+            "spotify",
+            format!("https://open.spotify.com/artist/{handle}"),
+        ),
         "weverse" => ("weverse", format!("https://weverse.io/{handle}")),
         "daum cafe" | "fancafe" => ("fancafe", format!("https://cafe.daum.net/{handle}")),
         "soundcloud" => ("soundcloud", format!("https://soundcloud.com/{handle}")),
@@ -468,7 +475,13 @@ fn social_url(call: &TemplateCall) -> Option<(&'static str, String)> {
 fn socials(page: &Page) -> Socials {
     let mut socials = Socials::new();
     for key in ["sns", "website"] {
-        for call in page.fields.get(key).map(|v| templates(v)).into_iter().flatten() {
+        for call in page
+            .fields
+            .get(key)
+            .map(|v| templates(v))
+            .into_iter()
+            .flatten()
+        {
             if let Some((kind, url)) = social_url(&call) {
                 socials.entry(kind.to_string()).or_insert(url);
             }
@@ -477,7 +490,8 @@ fn socials(page: &Page) -> Socials {
     socials
 }
 
-const MAX_DESCRIPTION: usize = 300;
+const MAX_DESCRIPTION: usize = 450;
+const MIN_DESCRIPTION: usize = 220;
 
 fn shorten(text: &str, max: usize) -> String {
     if text.len() <= max {
@@ -490,13 +504,23 @@ fn shorten(text: &str, max: usize) -> String {
 
 fn description(page: &Page) -> Option<String> {
     let text = clean(&plain(page.intro.as_deref()?));
-    let sentence_end = text
-        .match_indices(". ")
-        .map(|(i, _)| i + 1)
-        .find(|i| *i > 40)
-        .unwrap_or(text.len());
-    let sentence = shorten(text[..sentence_end].trim(), MAX_DESCRIPTION);
-    (sentence.len() > 10).then_some(sentence)
+    let mut end = 0;
+    for (i, _) in text.match_indices(". ") {
+        if i + 1 > MAX_DESCRIPTION {
+            break;
+        }
+        end = i + 1;
+        if end >= MIN_DESCRIPTION {
+            break;
+        }
+    }
+    let whole_fits = text.len() <= MAX_DESCRIPTION;
+    let paragraph = if whole_fits || end == 0 {
+        shorten(&text, MAX_DESCRIPTION)
+    } else {
+        text[..end].trim().to_string()
+    };
+    (paragraph.len() > 10).then_some(paragraph)
 }
 
 fn stage_name(page: &Page) -> String {
@@ -555,6 +579,7 @@ fn sources(title: &str) -> Sources {
         kpopping: None,
         wikidata: None,
         fandom: Some(page_url(title)),
+        kprofiles: None,
     }
 }
 
@@ -573,7 +598,11 @@ pub fn to_idol(page: &Page) -> Idol {
     let birth_place = text_field(page, &["birth_place"]);
     let years = text_field(page, &["years", "years_active"]);
     let death_date = text_field(page, &["death_date"]).and_then(|d| parse_date(&d));
-    let colors = page.fields.get("colors").map(|v| colors(v)).unwrap_or_default();
+    let colors = page
+        .fields
+        .get("colors")
+        .map(|v| colors(v))
+        .unwrap_or_default();
     Idol {
         id: page_id("idol", &page.title),
         name,
@@ -601,8 +630,11 @@ pub fn to_idol(page: &Page) -> Idol {
         zodiac: None,
         country: birth_place.as_deref().and_then(country_from_place),
         hometown: text_field(page, &["hometown"]).or(birth_place),
-        companies: field(page, &["agency", "label"]).map(|v| tenures(v)).unwrap_or_default(),
+        companies: field(page, &["agency", "label"])
+            .map(|v| tenures(v))
+            .unwrap_or_default(),
         groups: Vec::new(),
+        positions: Vec::new(),
         languages: Vec::new(),
         education: Vec::new(),
         training_period: None,
@@ -626,33 +658,37 @@ pub struct FandomMember {
 }
 
 pub fn members(page: &Page) -> Vec<FandomMember> {
-    [("current", true), ("members", true), ("former", false), ("past_members", false)]
-        .iter()
-        .flat_map(|(key, current)| {
-            page.fields
-                .get(*key)
-                .map(|v| raw_lines(v))
-                .unwrap_or_default()
-                .into_iter()
-                .map(move |line| (line, *current))
+    [
+        ("current", true),
+        ("members", true),
+        ("former", false),
+        ("past_members", false),
+    ]
+    .iter()
+    .flat_map(|(key, current)| {
+        page.fields
+            .get(*key)
+            .map(|v| raw_lines(v))
+            .unwrap_or_default()
+            .into_iter()
+            .map(move |line| (line, *current))
+    })
+    .filter_map(|(line, current)| {
+        let link = linked(&line);
+        let name = without_parenthetical(&link.text);
+        is_clean_name(&name).then_some(FandomMember {
+            name,
+            title: link.target,
+            current,
         })
-        .filter_map(|(line, current)| {
-            let link = linked(&line);
-            let name = without_parenthetical(&link.text);
-            is_clean_name(&name).then_some(FandomMember {
-                name,
-                title: link.target,
-                current,
-            })
-        })
-        .collect()
+    })
+    .collect()
 }
 
 pub fn to_group(page: &Page) -> Group {
     let name = stage_name(page);
     let names = Names {
-        korean: text_field(page, &["hangul", "korean"])
-            .and_then(|k| script_segment(&k, is_hangul)),
+        korean: text_field(page, &["hangul", "korean"]).and_then(|k| script_segment(&k, is_hangul)),
         japanese: text_field(page, &["katakana", "kanji", "japanese"])
             .and_then(|k| script_segment(&k, is_kana_or_kanji)),
         chinese: text_field(page, &["chinese", "hanzi"]),
@@ -685,13 +721,19 @@ pub fn to_group(page: &Page) -> Group {
         disband_date: if active { None } else { disband_date },
         active_years: years,
         country: text_field(page, &["origin"]).and_then(|o| country_from_place(&o)),
-        companies: field(page, &["label", "agency"]).map(|v| tenures(v)).unwrap_or_default(),
+        companies: field(page, &["label", "agency"])
+            .map(|v| tenures(v))
+            .unwrap_or_default(),
         members: member_list,
         parent: None,
         subunits: Vec::new(),
         fandom: Fandom {
             name: text_field(page, &["fandom"]).map(|f| without_parenthetical(&f)),
-            colors: page.fields.get("colors").map(|v| colors(v)).unwrap_or_default(),
+            colors: page
+                .fields
+                .get("colors")
+                .map(|v| colors(v))
+                .unwrap_or_default(),
         },
         socials: socials(page),
         image_url: page.image.clone(),
@@ -744,7 +786,10 @@ mod tests {
         assert_eq!(idol.companies[0].start.as_deref(), Some("2016"));
         assert_eq!(idol.companies[0].end, None);
         assert_eq!(idol.companies[1].end.as_deref(), Some("2021"));
-        assert_eq!(idol.representative_colors[0].hex.as_deref(), Some("#ff399a"));
+        assert_eq!(
+            idol.representative_colors[0].hex.as_deref(),
+            Some("#ff399a")
+        );
         assert_eq!(idol.representative_colors[0].name, "Magenta");
         assert_eq!(
             idol.socials["instagram"],
@@ -753,7 +798,9 @@ mod tests {
         assert!(idol.active);
         assert_eq!(
             idol.description.as_deref(),
-            Some("An Yujin (안유진; or simply Yujin) is a South Korean singer under Starship Entertainment.")
+            Some(
+                "An Yujin (안유진; or simply Yujin) is a South Korean singer under Starship Entertainment. She is the leader of IVE."
+            )
         );
     }
 
@@ -768,7 +815,10 @@ mod tests {
         let names: Vec<&str> = group.companies.iter().map(|c| c.name.as_str()).collect();
         assert_eq!(names, vec!["Starship Entertainment", "Columbia Records"]);
         assert_eq!(group.members.len(), 2);
-        assert_eq!(group.members[0].id.as_deref(), Some("idol/wiki-Gaeul_(IVE)"));
+        assert_eq!(
+            group.members[0].id.as_deref(),
+            Some("idol/wiki-Gaeul_(IVE)")
+        );
         assert_eq!(group.members[0].name, "Gaeul");
         assert_eq!(group.members[1].name, "An Yujin");
         assert_eq!(group.socials["x"], "https://x.com/IVEstarship");
@@ -781,7 +831,8 @@ mod tests {
 
     #[test]
     fn keeps_tenure_notes_together() {
-        let found = tenures("[[The Black Label]] {{small|(2024–present, South Korea)}}<br>[[A]], [[B]]");
+        let found =
+            tenures("[[The Black Label]] {{small|(2024–present, South Korea)}}<br>[[A]], [[B]]");
         let names: Vec<&str> = found.iter().map(|t| t.name.as_str()).collect();
         assert_eq!(names, vec!["The Black Label", "A", "B"]);
         assert_eq!(found[0].start.as_deref(), Some("2024"));

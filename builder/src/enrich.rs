@@ -41,7 +41,9 @@ fn lookup(index: &Index, keys: &[String]) -> BTreeSet<usize> {
 }
 
 fn single(found: BTreeSet<usize>) -> Option<usize> {
-    (found.len() == 1).then(|| found.into_iter().next()).flatten()
+    (found.len() == 1)
+        .then(|| found.into_iter().next())
+        .flatten()
 }
 
 fn distinctive_names(names: &Names) -> Vec<String> {
@@ -53,7 +55,12 @@ fn distinctive_names(names: &Names) -> Vec<String> {
         .collect()
 }
 
-fn match_group(fresh: &Group, existing: &[Group], by_social: &Index, by_name: &Index) -> Option<usize> {
+fn match_group(
+    fresh: &Group,
+    existing: &[Group],
+    by_social: &Index,
+    by_name: &Index,
+) -> Option<usize> {
     if let Some(found) = single(lookup(by_social, &social_keys(&fresh.socials))) {
         return Some(found);
     }
@@ -219,7 +226,11 @@ fn absorb_group(group: &mut Group, fresh: Group) -> bool {
     status_changed
 }
 
-fn resolve_groups(groups: &mut Vec<Group>, fresh: Vec<Group>, report: &mut Report) -> HashMap<String, (String, Vec<Member>)> {
+fn resolve_groups(
+    groups: &mut Vec<Group>,
+    fresh: Vec<Group>,
+    report: &mut Report,
+) -> HashMap<String, (String, Vec<Member>)> {
     let by_social = index(groups, |g| social_keys(&g.socials));
     let by_name = index(groups, |g| group_names(g).into_iter().collect());
     let mut guard = NameGuard::new();

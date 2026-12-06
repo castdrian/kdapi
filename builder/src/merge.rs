@@ -17,6 +17,8 @@ pub struct Report {
     pub ended_memberships: usize,
     pub disbanded_groups: usize,
     pub fandom: crate::enrich::Report,
+    pub kprofiles: crate::supplement::Report,
+    pub written_bios: usize,
 }
 
 pub(crate) fn is_dead_image(url: &str) -> bool {
@@ -406,6 +408,7 @@ fn new_group(entity: &Entity, snapshot: &Snapshot) -> Option<Group> {
             kpopping: None,
             wikidata: Some(entity.qid.clone()),
             fandom: None,
+            kprofiles: None,
         },
     })
 }
@@ -439,6 +442,7 @@ fn new_idol(entity: &Entity, snapshot: &Snapshot) -> Option<Idol> {
         hometown: None,
         companies: companies_from(entity, snapshot),
         groups: Vec::new(),
+        positions: Vec::new(),
         languages: Vec::new(),
         education: Vec::new(),
         training_period: None,
@@ -452,6 +456,7 @@ fn new_idol(entity: &Entity, snapshot: &Snapshot) -> Option<Idol> {
             kpopping: None,
             wikidata: Some(entity.qid.clone()),
             fandom: None,
+            kprofiles: None,
         },
     })
 }
@@ -554,6 +559,7 @@ pub fn merge(
     base: Dataset,
     snapshot: &Snapshot,
     fandom: &crate::fandom::Snapshot,
+    kprofiles: &crate::kprofiles::Snapshot,
 ) -> (Dataset, Report) {
     let snapshot = &without_fictional_groups(snapshot);
     let mut report = Report::default();
@@ -740,6 +746,7 @@ pub fn merge(
     }
 
     report.fandom = crate::enrich::apply(&mut idols, &mut groups, fandom);
+    report.kprofiles = crate::supplement::apply(&mut idols, &mut groups, kprofiles);
 
     let genders: HashMap<String, Option<Gender>> =
         idols.iter().map(|i| (i.id.clone(), i.gender)).collect();
@@ -760,6 +767,8 @@ pub fn merge(
             _ => None,
         };
     }
+
+    report.written_bios = crate::bio::apply(&mut idols, &mut groups);
 
     for url in idols
         .iter_mut()

@@ -37,18 +37,20 @@ The dataset is built by the Rust tool in `builder/`:
 - `data/base.json` is a frozen snapshot of kpopping.com profiles (September 2025), parsed from the HTML in `cache/`.
 - Every build pulls K-pop groups and members from [Wikidata](https://www.wikidata.org) (CC0), matches them to the base by social handles, names and dates, fills gaps, adds new groups and idols, and records new or ended memberships and disbandments.
 - Every build then reads every idol and group page (every page with a person or musical artist infobox) of the [Kpop Wiki](https://kpop.fandom.com) through its MediaWiki API, matches them the same way, and takes current photos, members, agencies, status and descriptions from them. Commons photos are the fallback.
+- Every build then reads the member and soloist profiles on [kprofiles](https://kprofiles.com) through its WordPress API and fills in positions, MBTI, zodiac, blood type, height, weight, birth names, agencies and social handles. Only the labelled profile fields are used, and every matched entry links back to its post in `sources.kprofiles`.
+- Bios come from the Kpop Wiki intro where there is one, with born and debut facts added to short intros. Every other entry gets a bio written from its own facts (role, groups, agency, birth date, debut).
 - The build validates the result (unique ids, resolvable references, no shrinkage) and fails instead of publishing bad data.
 
 ```bash
 bun run dataset
-cargo run --release -- build --snapshot wikidata.json --fandom fandom.json
+cargo run --release -- build --snapshot wikidata.json --fandom fandom.json --kprofiles kprofiles.json
 cargo run --release -- base
 ```
 
-The second form caches the Wikidata and Kpop Wiki snapshots for offline iteration. `base` reparses `cache/` into `data/base.json`.
+The second form caches the Wikidata, Kpop Wiki and kprofiles snapshots for offline iteration. `base` reparses `cache/` into `data/base.json`.
 
 CI rebuilds the dataset weekly, commits it when it changed, publishes the package to GitHub Packages and creates a release with the dataset attached.
 
 ## Attribution
 
-Profile text, photos and membership data from the [Kpop Wiki](https://kpop.fandom.com) are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); every entry links back to its page in `sources.fandom`. Wikidata content is CC0.
+Profile text, photos and membership data from the [Kpop Wiki](https://kpop.fandom.com) are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); every entry links back to its page in `sources.fandom`. Profile facts from [kprofiles](https://kprofiles.com) are credited with a link to each source post. Wikidata content is CC0.

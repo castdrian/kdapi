@@ -1,8 +1,11 @@
+mod bio;
 mod enrich;
 mod fandom;
 mod kpopping;
+mod kprofiles;
 mod merge;
 mod model;
+mod supplement;
 mod text;
 mod validate;
 mod wikidata;
@@ -18,6 +21,7 @@ use std::time::Instant;
 const MIN_WIKIDATA_GROUPS: usize = 500;
 const MIN_WIKIDATA_PEOPLE: usize = 1500;
 const MIN_FANDOM_PAGES: usize = 6000;
+const MIN_KPROFILES_POSTS: usize = 5000;
 
 #[derive(Parser)]
 #[command(name = "kdapi", about = "Builds the kdapi idol and group dataset")]
@@ -42,6 +46,10 @@ enum Command {
         #[arg(long, default_value = "fandom.json")]
         out: PathBuf,
     },
+    Kprofiles {
+        #[arg(long, default_value = "kprofiles.json")]
+        out: PathBuf,
+    },
     Build {
         #[arg(long, default_value = "data/base.json")]
         base: PathBuf,
@@ -49,6 +57,8 @@ enum Command {
         snapshot: Option<PathBuf>,
         #[arg(long)]
         fandom: Option<PathBuf>,
+        #[arg(long)]
+        kprofiles: Option<PathBuf>,
         #[arg(long, default_value = "data/dataset.json")]
         out: PathBuf,
         #[arg(long, default_value = "data/metadata.json")]
@@ -63,6 +73,7 @@ struct Metadata {
     generated_at: String,
     wikidata_fetched_at: String,
     fandom_fetched_at: String,
+    kprofiles_fetched_at: String,
     kpopping_snapshot: &'static str,
     idols: IdolCounts,
     groups: GroupCounts,
@@ -77,6 +88,7 @@ struct IdolCounts {
     kpopping: usize,
     wikidata: usize,
     fandom: usize,
+    kprofiles: usize,
     images: usize,
 }
 
@@ -90,6 +102,7 @@ struct GroupCounts {
     kpopping: usize,
     wikidata: usize,
     fandom: usize,
+    kprofiles: usize,
     images: usize,
 }
 
@@ -116,6 +129,7 @@ fn metadata(
     dataset: &Dataset,
     snapshot: &wikidata::Snapshot,
     fandom: &fandom::Snapshot,
+    kprofiles: &kprofiles::Snapshot,
 ) -> Metadata {
     let idols = &dataset.idols;
     let groups = &dataset.groups;
@@ -124,6 +138,7 @@ fn metadata(
         generated_at: dataset.generated_at.clone(),
         wikidata_fetched_at: snapshot.fetched_at.clone(),
         fandom_fetched_at: fandom.fetched_at.clone(),
+        kprofiles_fetched_at: kprofiles.fetched_at.clone(),
         kpopping_snapshot: merge::KPOPPING_SNAPSHOT,
         idols: IdolCounts {
             total: idols.len(),
@@ -144,9 +159,10 @@ fn metadata(
                 .iter()
                 .filter(|i| i.sources.wikidata.is_some())
                 .count(),
-            fandom: idols
+            fandom: idols.iter().filter(|i| i.sources.fandom.is_some()).count(),
+            kprofiles: idols
                 .iter()
-                .filter(|i| i.sources.fandom.is_some())
+                .filter(|i| i.sources.kprofiles.is_some())
                 .count(),
             images: idols.iter().filter(|i| i.image_url.is_some()).count(),
         },
@@ -173,9 +189,10 @@ fn metadata(
                 .iter()
                 .filter(|g| g.sources.wikidata.is_some())
                 .count(),
-            fandom: groups
+            fandom: groups.iter().filter(|g| g.sources.fandom.is_some()).count(),
+            kprofiles: groups
                 .iter()
-                .filter(|g| g.sources.fandom.is_some())
+                .filter(|g| g.sources.kprofiles.is_some())
                 .count(),
             images: groups.iter().filter(|g| g.image_url.is_some()).count(),
         },
@@ -210,6 +227,7 @@ struct Inputs<'a> {
     base: &'a Path,
     snapshot: Option<&'a Path>,
     fandom: Option<&'a Path>,
+    kprofiles: Option<&'a Path>,
     out: &'a Path,
     metadata: &'a Path,
 }
@@ -219,6 +237,12 @@ fn build(inputs: Inputs) -> Result<()> {
     let base: Dataset = read_json(inputs.base)?;
     let snapshot: wikidata::Snapshot = cached(inputs.snapshot, wikidata::fetch)?;
     let fandom: fandom::Snapshot = cached(inputs.fandom, fandom::fetch)?;
+    let kprofiles: kprofiles::Snapshot = cached(inputs.kprofiles, kprofiles::fetch)?;
+    ensure!(
+        kprofiles.posts.len() >= MIN_KPROFILES_POSTS,
+        "kprofiles returned too little data ({} posts)",
+        kprofiles.posts.len()
+    );
     ensure!(
         fandom.pages.len() >= MIN_FANDOM_PAGES,
         "fandom returned too little data ({} pages)",
@@ -236,7 +260,7 @@ fn build(inputs: Inputs) -> Result<()> {
         min_idols: base.idols.len(),
         min_groups: base.groups.len(),
     };
-    let (mut dataset, report) = merge::merge(base, &snapshot, &fandom);
+    let (mut dataset, report) = merge::merge(base, &snapshot, &fandom, &kprofiles);
     let repaired = validate::validate(&mut dataset, &limits)?;
     eprintln!("{report:#?}");
     eprintln!(
@@ -252,7 +276,10 @@ fn build(inputs: Inputs) -> Result<()> {
     }
     dataset.generated_at = now();
     write_json(out, &dataset)?;
-    write_json(metadata_path, &metadata(&dataset, &snapshot, &fandom))?;
+    write_json(
+        metadata_path,
+        &metadata(&dataset, &snapshot, &fandom, &kprofiles),
+    )?;
     eprintln!("wrote {} in {:.1?}", out.display(), started.elapsed());
     Ok(())
 }
@@ -295,16 +322,28 @@ fn main() -> Result<()> {
             );
             write_json(&out, &snapshot)?;
         }
+        Command::Kprofiles { out } => {
+            let started = Instant::now();
+            let snapshot = kprofiles::fetch()?;
+            eprintln!(
+                "fetched {} kprofiles posts in {:.1?}",
+                snapshot.posts.len(),
+                started.elapsed()
+            );
+            write_json(&out, &snapshot)?;
+        }
         Command::Build {
             base,
             snapshot,
             fandom,
+            kprofiles,
             out,
             metadata,
         } => build(Inputs {
             base: &base,
             snapshot: snapshot.as_deref(),
             fandom: fandom.as_deref(),
+            kprofiles: kprofiles.as_deref(),
             out: &out,
             metadata: &metadata,
         })?,

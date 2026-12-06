@@ -80,6 +80,8 @@ pub struct Sources {
     pub wikidata: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fandom: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kprofiles: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -129,6 +131,8 @@ pub struct Idol {
     pub companies: Vec<Tenure>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub groups: Vec<Membership>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub positions: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub languages: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
