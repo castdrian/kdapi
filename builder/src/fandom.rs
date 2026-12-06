@@ -16,7 +16,6 @@ const WIKI: &str = "https://kpop.fandom.com/wiki/";
 const USER_AGENT: &str = "kdapi/1.0 (https://github.com/castdrian/kdapi)";
 const ATTEMPTS: u32 = 8;
 const MAX_DELAY: Duration = Duration::from_secs(60);
-const PARALLEL_CATEGORIES: usize = 3;
 const THUMBNAIL_WIDTH: &str = "500";
 const EXCLUDED_CATEGORIES: [&str; 4] = [
     "Category:Fictional groups",
@@ -30,28 +29,15 @@ const EXCLUDED_CATEGORIES: [&str; 4] = [
 pub enum Kind {
     Female,
     Male,
+    Person,
     GirlGroup,
     BoyGroup,
     CoedGroup,
+    Group,
 }
 
-const CATEGORIES: [(&str, Kind); 15] = [
-    ("Female singers", Kind::Female),
-    ("Female rappers", Kind::Female),
-    ("Female soloists", Kind::Female),
-    ("Male singers", Kind::Male),
-    ("Male rappers", Kind::Male),
-    ("Male soloists", Kind::Male),
-    ("Female groups", Kind::GirlGroup),
-    ("Female duos", Kind::GirlGroup),
-    ("Female subunits", Kind::GirlGroup),
-    ("Male groups", Kind::BoyGroup),
-    ("Male duos", Kind::BoyGroup),
-    ("Male subunits", Kind::BoyGroup),
-    ("Co-ed groups", Kind::CoedGroup),
-    ("Co-ed duos", Kind::CoedGroup),
-    ("Co-ed subunits", Kind::CoedGroup),
-];
+const TEMPLATES: [&str; 2] = ["Infobox person", "Infobox musical artist"];
+const PERFORMER_ROLES: [&str; 5] = ["singers", "rappers", "soloists", "musicians", "idols"];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Page {
@@ -61,6 +47,12 @@ pub struct Page {
     pub image: Option<String>,
     pub fields: BTreeMap<String, String>,
     pub intro: Option<String>,
+    #[serde(default = "performer_default")]
+    pub performer: bool,
+}
+
+fn performer_default() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -122,12 +114,12 @@ fn absorb(pages: &mut BTreeMap<u64, RawPage>, json: &Value) {
     }
 }
 
-fn category_pages(http: &reqwest::blocking::Client, category: &str) -> Result<Vec<RawPage>> {
+fn template_pages(http: &reqwest::blocking::Client, template: &str) -> Result<Vec<RawPage>> {
     let base: Vec<(String, String)> = [
         ("action", "query"),
-        ("generator", "categorymembers"),
-        ("gcmnamespace", "0"),
-        ("gcmlimit", "50"),
+        ("generator", "embeddedin"),
+        ("geinamespace", "0"),
+        ("geilimit", "50"),
         ("prop", "revisions|pageimages|categories"),
         ("rvprop", "content"),
         ("rvslots", "main"),
@@ -139,7 +131,7 @@ fn category_pages(http: &reqwest::blocking::Client, category: &str) -> Result<Ve
     ]
     .iter()
     .map(|(k, v)| (k.to_string(), v.to_string()))
-    .chain([("gcmtitle".to_string(), format!("Category:{category}"))])
+    .chain([("geititle".to_string(), format!("Template:{template}"))])
     .collect();
 
     let mut pages = BTreeMap::new();
@@ -159,7 +151,61 @@ fn category_pages(http: &reqwest::blocking::Client, category: &str) -> Result<Ve
     Ok(pages.into_values().collect())
 }
 
-fn to_page(raw: RawPage, kind: Kind) -> Option<Page> {
+fn has_category(categories: &[String], prefix: &str, suffixes: &[&str]) -> bool {
+    categories.iter().any(|c| {
+        c.strip_prefix("Category:")
+            .and_then(|name| name.strip_prefix(prefix))
+            .is_some_and(|rest| suffixes.contains(&rest))
+    })
+}
+
+fn is_birth_category(category: &str) -> bool {
+    category
+        .strip_prefix("Category:")
+        .and_then(|name| name.strip_suffix(" births"))
+        .is_some_and(|year| year.len() == 4 && year.chars().all(|c| c.is_ascii_digit()))
+}
+
+const GROUP_FORMS: [&str; 4] = ["groups", "duos", "subunits", "bands"];
+
+pub fn classify(template: &str, categories: &[String]) -> Kind {
+    let person = template.contains("person") || categories.iter().any(|c| is_birth_category(c));
+    if person {
+        let gendered = |prefix: &str| {
+            categories.iter().any(|c| {
+                c.strip_prefix("Category:")
+                    .is_some_and(|name| name.starts_with(prefix))
+            })
+        };
+        return match (gendered("Female "), gendered("Male ")) {
+            (true, false) => Kind::Female,
+            (false, true) => Kind::Male,
+            _ => Kind::Person,
+        };
+    }
+    if has_category(categories, "Co-ed ", &GROUP_FORMS) {
+        Kind::CoedGroup
+    } else if has_category(categories, "Female ", &GROUP_FORMS) {
+        Kind::GirlGroup
+    } else if has_category(categories, "Male ", &GROUP_FORMS) {
+        Kind::BoyGroup
+    } else {
+        Kind::Group
+    }
+}
+
+fn is_performer(kind: Kind, categories: &[String]) -> bool {
+    if !matches!(kind, Kind::Female | Kind::Male | Kind::Person) {
+        return true;
+    }
+    categories.iter().any(|c| {
+        c.rsplit(' ')
+            .next()
+            .is_some_and(|role| PERFORMER_ROLES.contains(&role))
+    })
+}
+
+fn to_page(raw: RawPage) -> Option<Page> {
     if raw
         .categories
         .iter()
@@ -170,13 +216,10 @@ fn to_page(raw: RawPage, kind: Kind) -> Option<Page> {
     }
     let text = raw.text?;
     let found = infobox(&text)?;
-    let expected = match kind {
-        Kind::Female | Kind::Male => found.template.contains("person"),
-        _ => found.template.contains("musical artist") || found.template.contains("group"),
-    };
-    if !expected {
+    if !(found.template.contains("person") || found.template.contains("musical artist")) {
         return None;
     }
+    let kind = classify(&found.template, &raw.categories);
     Some(Page {
         title: raw.title,
         kind,
@@ -184,6 +227,7 @@ fn to_page(raw: RawPage, kind: Kind) -> Option<Page> {
         image: raw.image,
         intro: intro(&text, found.end),
         fields: found.fields,
+        performer: is_performer(kind, &raw.categories),
     })
 }
 
@@ -192,19 +236,14 @@ pub fn fetch() -> Result<Snapshot> {
         .user_agent(USER_AGENT)
         .timeout(Duration::from_secs(90))
         .build()?;
-    let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(PARALLEL_CATEGORIES)
-        .build()?;
-    let fetched: Vec<Vec<Page>> = pool.install(|| {
-        CATEGORIES
-            .par_iter()
-            .map(|(category, kind)| {
-                let pages = category_pages(&http, category)?;
-                eprintln!("fandom: {} pages in {category}", pages.len());
-                Ok(pages.into_iter().filter_map(|p| to_page(p, *kind)).collect())
-            })
-            .collect::<Result<_>>()
-    })?;
+    let fetched: Vec<Vec<Page>> = TEMPLATES
+        .par_iter()
+        .map(|template| {
+            let pages = template_pages(&http, template)?;
+            eprintln!("fandom: {} pages use {template}", pages.len());
+            Ok(pages.into_iter().filter_map(to_page).collect())
+        })
+        .collect::<Result<_>>()?;
     let mut seen = HashSet::new();
     let mut pages: Vec<Page> = fetched
         .into_iter()
@@ -664,7 +703,7 @@ pub fn to_group(page: &Page) -> Group {
 }
 
 pub fn is_idol(page: &Page) -> bool {
-    matches!(page.kind, Kind::Female | Kind::Male)
+    matches!(page.kind, Kind::Female | Kind::Male | Kind::Person)
 }
 
 #[cfg(test)]
@@ -680,6 +719,7 @@ mod tests {
             image: Some("https://static.wikia.nocookie.net/kpop/images/a.png".to_string()),
             intro: crate::wikitext::intro(text, found.end),
             fields: found.fields,
+            performer: true,
         }
     }
 
@@ -754,6 +794,28 @@ mod tests {
         assert!(!is_clean_name("황현진|현진"));
         assert_eq!(without_region_prefix("JP: グイン・マヤ"), "グイン・マヤ");
         assert_eq!(without_region_prefix("Ha:tfelt"), "Ha:tfelt");
+    }
+
+    fn categories(names: &[&str]) -> Vec<String> {
+        names.iter().map(|n| format!("Category:{n}")).collect()
+    }
+
+    #[test]
+    fn classifies_pages_by_categories() {
+        let musician = categories(&["1994 births", "Male musicians", "The Rose"]);
+        assert_eq!(classify("infobox person", &musician), Kind::Male);
+        assert!(is_performer(Kind::Male, &musician));
+        let trainee = categories(&["2009 births", "Male trainees", "Boys II Planet"]);
+        assert!(!is_performer(Kind::Male, &trainee));
+        let nonbinary = categories(&["2005 births", "Non-binary rappers", "XG"]);
+        assert_eq!(classify("infobox person", &nonbinary), Kind::Person);
+        assert!(is_performer(Kind::Person, &nonbinary));
+        let soloist = categories(&["1990 births", "Female soloists"]);
+        assert_eq!(classify("infobox musical artist", &soloist), Kind::Female);
+        let duo = categories(&["Co-ed duos", "2019 debuts"]);
+        assert_eq!(classify("infobox musical artist", &duo), Kind::CoedGroup);
+        let band = categories(&["2016 debuts", "Bands"]);
+        assert_eq!(classify("infobox musical artist", &band), Kind::Group);
     }
 
     #[test]

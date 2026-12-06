@@ -36,7 +36,7 @@ The dataset is built by the Rust tool in `builder/`:
 
 - `data/base.json` is a frozen snapshot of kpopping.com profiles (September 2025), parsed from the HTML in `cache/`.
 - Every build pulls K-pop groups and members from [Wikidata](https://www.wikidata.org) (CC0), matches them to the base by social handles, names and dates, fills gaps, adds new groups and idols, and records new or ended memberships and disbandments.
-- Every build then reads the idol and group pages of the [Kpop Wiki](https://kpop.fandom.com) through its MediaWiki API, matches them the same way, and takes current photos, members, agencies, status and descriptions from them. Commons photos are the fallback.
+- Every build then reads every idol and group page (every page with a person or musical artist infobox) of the [Kpop Wiki](https://kpop.fandom.com) through its MediaWiki API, matches them the same way, and takes current photos, members, agencies, status and descriptions from them. Commons photos are the fallback.
 - The build validates the result (unique ids, resolvable references, no shrinkage) and fails instead of publishing bad data.
 
 ```bash

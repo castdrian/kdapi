@@ -13,6 +13,7 @@ pub struct Report {
     pub added_groups: usize,
     pub added_idols: usize,
     pub skipped_duplicates: usize,
+    pub skipped_non_performers: usize,
     pub added_memberships: usize,
     pub updated_memberships: usize,
     pub status_changes: usize,
@@ -261,7 +262,7 @@ fn resolve_groups(groups: &mut Vec<Group>, fresh: Vec<Group>, report: &mut Repor
 fn resolve_idols(
     idols: &mut Vec<Idol>,
     groups: &[Group],
-    fresh: Vec<Idol>,
+    fresh: Vec<(Idol, bool)>,
     fresh_groups_of: &HashMap<String, Vec<String>>,
     report: &mut Report,
 ) -> HashMap<String, String> {
@@ -290,7 +291,7 @@ fn resolve_idols(
     let mut used = HashSet::new();
     let mut resolved = HashMap::new();
     let mut additions = Vec::new();
-    for idol in fresh {
+    for (idol, performer) in fresh {
         let fresh_id = idol.id.clone();
         let candidates: BTreeSet<usize> = fresh_groups_of
             .get(&fresh_id)
@@ -306,6 +307,10 @@ fn resolve_idols(
                 resolved.insert(fresh_id, target.id.clone());
             }
             None => {
+                if !performer && !fresh_groups_of.contains_key(&fresh_id) {
+                    report.skipped_non_performers += 1;
+                    continue;
+                }
                 let names = idol_names(&idol);
                 let birth = year(idol.birth_date.as_ref());
                 if guard.collides(&names, birth) {
@@ -396,7 +401,10 @@ pub fn apply(idols: &mut Vec<Idol>, groups: &mut Vec<Group>, snapshot: &Snapshot
     let (idol_pages, group_pages): (Vec<_>, Vec<_>) =
         snapshot.pages.iter().partition(|p| fandom::is_idol(p));
     let fresh_groups: Vec<Group> = group_pages.into_iter().map(fandom::to_group).collect();
-    let fresh_idols: Vec<Idol> = idol_pages.into_iter().map(fandom::to_idol).collect();
+    let fresh_idols: Vec<(Idol, bool)> = idol_pages
+        .into_iter()
+        .map(|p| (fandom::to_idol(p), p.performer))
+        .collect();
 
     let resolved_groups = resolve_groups(groups, fresh_groups, &mut report);
     let mut fresh_groups_of: HashMap<String, Vec<String>> = HashMap::new();
