@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T11:55:44Z",
-  "wikidataFetchedAt": "2026-12-20T11:46:51Z",
-  "fandomFetchedAt": "2026-12-20T11:48:24Z",
-  "kprofilesFetchedAt": "2026-12-20T11:51:23Z",
+  "generatedAt": "2026-12-21T14:40:24Z",
+  "wikidataFetchedAt": "2026-12-21T14:30:47Z",
+  "fandomFetchedAt": "2026-12-21T14:32:38Z",
+  "kprofilesFetchedAt": "2026-12-21T14:36:04Z",
   "kpoppingSnapshot": "2025-09-29",
   "idols": {
-    "total": 10066,
+    "total": 10065,
     "female": 5838,
-    "male": 4210,
-    "active": 8554,
+    "male": 4209,
+    "active": 8553,
     "kpopping": 8706,
     "wikidata": 2192,
-    "fandom": 7229,
+    "fandom": 7228,
     "kprofiles": 7679,
-    "images": 7472
+    "images": 7469
   },
   "groups": {
-    "total": 2546,
-    "girl": 1350,
-    "boy": 971,
-    "coed": 190,
-    "active": 1009,
+    "total": 2552,
+    "girl": 1353,
+    "boy": 972,
+    "coed": 191,
+    "active": 1010,
     "kpopping": 1663,
     "wikidata": 900,
-    "fandom": 2116,
-    "kprofiles": 1735,
-    "images": 2243
+    "fandom": 2122,
+    "kprofiles": 1738,
+    "images": 2247
   }
 }
