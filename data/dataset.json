@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T13:48:48Z",
+  "generatedAt": "2026-12-23T13:27:21Z",
   "idols": [
     {
       "id": "idol/0820",
@@ -4146,11 +4146,6 @@
           "years": "2019-present"
         },
         {
-          "id": "group/wiki-S2IT",
-          "name": "S2IT",
-          "current": true
-        },
-        {
           "id": "group/wiki-A4TEEN",
           "name": "A4TEEN",
           "current": false
@@ -4159,6 +4154,11 @@
           "id": "group/wiki-Hi_Dream",
           "name": "Hi Dream",
           "current": false
+        },
+        {
+          "id": "group/wiki-S2IT",
+          "name": "S2IT",
+          "current": true
         }
       ],
       "positions": [
@@ -5739,13 +5739,13 @@
           "years": "2014-2016"
         },
         {
-          "id": "group/Q21710109",
-          "name": "Orange",
+          "id": "group/wiki-N-Bulance",
+          "name": "N-Bulance",
           "current": false
         },
         {
-          "id": "group/wiki-N-Bulance",
-          "name": "N-Bulance",
+          "id": "group/Q21710109",
+          "name": "Orange",
           "current": false
         }
       ],
@@ -8128,7 +8128,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/f.alleninlove/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/55/CRAVITY_Allen_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/500?cb=20261123034447",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/c1/CRAVITY_Allen_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162157",
       "description": "Allen (앨런) is a Taiwanese-American rapper and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY and a former pre-debut member of the boy group Stray Kids.",
       "rank": 505,
       "sources": {
@@ -9230,7 +9230,7 @@
       "fandom": {
         "name": "WHIZ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/6/62/The_Wind_An_Chan_Won_Second_Wind_-_The_Wind_Sound_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261220152057",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/cf/The_Wind_An_Chan_Won_Second_Wind_-_The_Wind_Sound_concept_photo_4.png/revision/latest/scale-to-width-down/333?cb=20261222165315",
       "description": "An Chan Won (안찬원) is a South Korean singer under With US Entertainment. He is a member of the boy group The Wind. Born on March 21, 2008. Debuted in 2023.",
       "rank": 782,
       "sources": {
@@ -10138,14 +10138,14 @@
       ],
       "groups": [
         {
-          "id": "group/Q141169771",
-          "name": "WAYF Boys",
-          "current": true
-        },
-        {
           "id": "group/wiki-DREW_&_JAE",
           "name": "DREW & JAE",
           "current": false
+        },
+        {
+          "id": "group/Q141169771",
+          "name": "WAYF Boys",
+          "current": true
         }
       ],
       "positions": [
@@ -12862,13 +12862,13 @@
           "years": "2020-2024"
         },
         {
-          "id": "group/wiki-Sugar_Powder",
-          "name": "Sugar Powder",
+          "id": "group/wiki-MyBling",
+          "name": "MyBling",
           "current": false
         },
         {
-          "id": "group/wiki-MyBling",
-          "name": "MyBling",
+          "id": "group/wiki-Sugar_Powder",
+          "name": "Sugar Powder",
           "current": false
         }
       ],
@@ -16198,7 +16198,7 @@
         {
           "id": "group/AtHeart",
           "name": "AtHeart",
-          "current": true,
+          "current": false,
           "years": "2024-present"
         }
       ],
@@ -16217,7 +16217,7 @@
         "tiktok": "https://www.tiktok.com/@auroraatheart"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/0b/AtHeart_Aurora_3%214%21_concept_photo_2.png/revision/latest/scale-to-width-down/353?cb=20260807110246",
-      "description": "Aurora (아우로라) is a Japanese singer and actress under TITAN CONTENT. She is a member of the girl group AtHeart. Born on July 4, 2009. Debuted in 2026.",
+      "description": "Aurora (아우로라) is a Japanese singer and actress under TITAN CONTENT. She is a former member of the girl group AtHeart.",
       "rank": 3189,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Aurora2",
@@ -31581,13 +31581,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-PURE-L",
-          "name": "PURE-L",
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
           "current": false
         },
         {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
+          "id": "group/wiki-PURE-L",
+          "name": "PURE-L",
           "current": false
         }
       ],
@@ -32357,7 +32357,8 @@
       "companies": [
         {
           "name": "Starship Entertainment",
-          "start": "2015"
+          "start": "2015",
+          "end": "2026"
         },
         {
           "name": "RealCollabo",
@@ -32373,7 +32374,7 @@
         "website": "http://www.starship-ent.com/profile/musician/brothersu.php"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/55/BrotherSu_2018_profile_photo_1.png/revision/latest/scale-to-width-down/333?cb=20230726204732",
-      "description": "BrotherSu (브라더수) is a South Korean singer-songwriter and producer under Starship Entertainment. He made his debut on February 10, 2010 with his first digital single \"It Was You\".",
+      "description": "BrotherSu (브라더수) is a South Korean singer-songwriter and producer. He made his debut on February 10, 2010 with his first digital single \"It Was You\".",
       "rank": 2393,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Brother-Su",
@@ -36382,13 +36383,13 @@
       ],
       "groups": [
         {
-          "id": "group/C-L-O",
-          "name": "C.L.O",
+          "id": "group/SWINCLE",
+          "name": "SWINCLE",
           "current": false
         },
         {
-          "id": "group/SWINCLE",
-          "name": "SWINCLE",
+          "id": "group/C-L-O",
+          "name": "C.L.O",
           "current": false
         }
       ],
@@ -36403,7 +36404,7 @@
         "x": "https://twitter.com/celma0122"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/c2/CLO_Songhee_NolGoMeokGo_promotional_photo_%281%29.png/revision/latest/scale-to-width-down/500?cb=20260927062328",
-      "description": "Songhee (송희) is a South Korean singer. She is a former member of the girl groups CLO, Swincle and SongCryGirlz. Formerly of C.L.O and SWINCLE. Born on September 17, 1988. Debuted in 2013.",
+      "description": "Songhee (송희) is a South Korean singer. She is a former member of the girl groups CLO, Swincle and SongCryGirlz. Formerly of SWINCLE and C.L.O. Born on September 17, 1988. Debuted in 2013.",
       "rank": 6831,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Celma",
@@ -50458,7 +50459,7 @@
       "fandom": {
         "name": "WHIZ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/92/The_Wind_Choi_Han_Bin_Second_Wind_-_The_Wind_Sound_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261220152059",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/9c/The_Wind_Choi_Han_Bin_Second_Wind_-_The_Wind_Sound_concept_photo_4.png/revision/latest/scale-to-width-down/333?cb=20261222165311",
       "description": "Choi Han Bin (최한빈) is a South Korean singer under With US Entertainment. He is a member of the boy group The Wind.",
       "rank": 1181,
       "sources": {
@@ -50855,6 +50856,11 @@
       ],
       "groups": [
         {
+          "id": "group/wiki-4IREN",
+          "name": "4IREN",
+          "current": false
+        },
+        {
           "id": "group/Q141290454",
           "name": "Heart Of Woman",
           "current": true
@@ -50862,11 +50868,6 @@
         {
           "id": "group/wiki-HOWZ",
           "name": "HOWZ",
-          "current": false
-        },
-        {
-          "id": "group/wiki-4IREN",
-          "name": "4IREN",
           "current": false
         }
       ],
@@ -54072,6 +54073,7 @@
       "gender": "male",
       "active": true,
       "birthDate": "2004-12-29",
+      "debutDate": "2026-12-18",
       "activeYears": "2025–present",
       "heightCm": 180.0,
       "mbti": "ESFP/ESTP",
@@ -54105,7 +54107,7 @@
         "youtube": "https://www.youtube.com/@chrisenyang"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/57/Chrisen_Yang_Chasin_concept_photo_1.png/revision/latest/scale-to-width-down/400?cb=20261216082406",
-      "description": "Chrisen Yang (Korean: 크리센 양; Chinese: 克里森 杨) is an independent Chinese trainee. Born on December 29, 2004.",
+      "description": "Chrisen Yang (Korean: 크리센 양; Chinese: 克里森 杨) is an independent Chinese singer. Born on December 29, 2004. Debuted in 2026.",
       "rank": 6936,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Chrisen-Yang",
@@ -55551,6 +55553,10 @@
           "name": "MOTHER"
         }
       ],
+      "socials": {
+        "deezer": "https://www.deezer.com/artist/9954482"
+      },
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/6305dc0737ea805e7cd829eebb1a6602/1000x1000-000000-80-0-0.jpg",
       "description": "Cifika is a South Korean singer and producer under MOTHER, who debuted on June 2, 2016. Her album 'ION' was nominated for 'Best Electronic Album' at the 2024 Korean Popular Music Awards. Her latest album, 'Bonfire,' released on November 19, 2024, marks her musical evolution, blending electronic music with alternative folk and pop. CIFIKA has collaborated with artists like Crush and producer Nancy Boy.",
       "rank": 7304,
       "sources": {
@@ -62635,14 +62641,14 @@
           "years": "2018-2019"
         },
         {
-          "id": "group/wiki-ANEX",
-          "name": "ANEX",
-          "current": true
-        },
-        {
           "id": "group/Q16097566",
           "name": "OFFROAD",
           "current": false
+        },
+        {
+          "id": "group/wiki-ANEX",
+          "name": "ANEX",
+          "current": true
         }
       ],
       "positions": [
@@ -73236,13 +73242,13 @@
       ],
       "groups": [
         {
-          "id": "group/F1RST",
-          "name": "F1RST",
+          "id": "group/AxisB",
+          "name": "AxisB",
           "current": false
         },
         {
-          "id": "group/AxisB",
-          "name": "AxisB",
+          "id": "group/F1RST",
+          "name": "F1RST",
           "current": false
         },
         {
@@ -75762,6 +75768,11 @@
           "years": "2020-present"
         },
         {
+          "id": "group/wiki-Be_on_new",
+          "name": "Be on new",
+          "current": false
+        },
+        {
           "id": "group/wiki-ONE_A_DAY_(2019_group)",
           "name": "ONE A DAY",
           "current": false
@@ -75769,11 +75780,6 @@
         {
           "id": "group/wiki-EASTONE",
           "name": "EASTONE",
-          "current": false
-        },
-        {
-          "id": "group/wiki-Be_on_new",
-          "name": "Be on new",
           "current": false
         }
       ],
@@ -76992,7 +76998,7 @@
         "x": "https://twitter.com/donghae861015",
         "youtube": "https://www.youtube.com/channel/UCnxbO5NL6FOaPFh-B2PSo_g"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/72/SUPER_JUNIOR_Donghae_2027_Season%27s_Greetings_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20261011065525",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/171115_%EC%8A%88%ED%8D%BC%EC%A3%BC%EB%8B%88%EC%96%B4_%EB%8F%99%ED%95%B4.jpg/500px-171115_%EC%8A%88%ED%8D%BC%EC%A3%BC%EB%8B%88%EC%96%B4_%EB%8F%99%ED%95%B4.jpg",
       "description": "Donghae (동해) is a South Korean singer-songwriter and actor under ODE Entertainment. He is a member of the boy group SUPER JUNIOR and its sub-units SUPER JUNIOR-M and SUPER JUNIOR-D&E.",
       "rank": 363,
       "sources": {
@@ -78088,13 +78094,13 @@
           "years": "2010-2017"
         },
         {
-          "id": "group/Q10863632",
-          "name": "ZE:A-FIVE",
+          "id": "group/wiki-ZE:A_J",
+          "name": "ZE:A J",
           "current": true
         },
         {
-          "id": "group/wiki-ZE:A_J",
-          "name": "ZE:A J",
+          "id": "group/Q10863632",
+          "name": "ZE:A-FIVE",
           "current": true
         }
       ],
@@ -90759,13 +90765,13 @@
           "years": "2020-2021"
         },
         {
-          "id": "group/wiki-Moonlight_Girls",
-          "name": "Moonlight Girls",
+          "id": "group/wiki-TIMT",
+          "name": "TIMT",
           "current": false
         },
         {
-          "id": "group/wiki-TIMT",
-          "name": "TIMT",
+          "id": "group/wiki-Moonlight_Girls",
+          "name": "Moonlight Girls",
           "current": false
         }
       ],
@@ -91875,7 +91881,7 @@
         "x": "https://twitter.com/allrisesilver",
         "youtube": "https://www.youtube.com/channel/UCZg4Hm6gXBmlVoZwVJg0ykQ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/d/d7/SUPER_JUNIOR_Eunhyuk_2027_Season%27s_Greetings_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20261011065533",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/WHYNOT-%EB%8D%94_%EB%8C%84%EC%84%9C_%EC%A0%9C%EC%9E%91%EB%B0%9C%ED%91%9C%ED%9A%8C_%EC%9D%80%ED%98%81.jpg/500px-WHYNOT-%EB%8D%94_%EB%8C%84%EC%84%9C_%EC%A0%9C%EC%9E%91%EB%B0%9C%ED%91%9C%ED%9A%8C_%EC%9D%80%ED%98%81.jpg",
       "description": "Eunhyuk (은혁) is a South Korean singer, rapper-songwriter, actor, radio host, MC and concert director under ODE Entertainment. He is a member of the boy group SUPER JUNIOR and its sub-units SUPER JUNIOR-T, SUPER JUNIOR-M, SUPER JUNIOR-Happy and SUPER JUNIOR-D&E.",
       "rank": 315,
       "sources": {
@@ -104018,13 +104024,13 @@
           "years": "2019-2021"
         },
         {
-          "id": "group/wiki-EASTONE",
-          "name": "EASTONE",
+          "id": "group/wiki-IN4MAL",
+          "name": "IN4MAL",
           "current": false
         },
         {
-          "id": "group/wiki-IN4MAL",
-          "name": "IN4MAL",
+          "id": "group/wiki-EASTONE",
+          "name": "EASTONE",
           "current": false
         }
       ],
@@ -104852,12 +104858,10 @@
         "Kukje International College of Arts"
       ],
       "socials": {
-        "deezer": "https://www.deezer.com/artist/7358828",
         "instagram": "https://www.instagram.com/giriboy91/",
         "spotify": "https://open.spotify.com/artist/2MtHuR0W2idZdF7x4wddqq",
         "youtube": "https://www.youtube.com/channel/UCMRvw9TUJB5m32YPrxLu7ag"
       },
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/b221df8f49572e92e11092653c40c756/1000x1000-000000-80-0-0.jpg",
       "description": "Giriboy is a South Korean rapper, songwriter, and record producer signed to Just Music Entertainment. Giriboy debuted on November 18, 2011 with the song “You Look So Good to Me” featuring Swings.",
       "rank": 1673,
       "sources": {
@@ -106626,13 +106630,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Gary_Gold_Smith",
-          "name": "Gary Gold Smith",
+          "id": "group/wiki-The_Color",
+          "name": "The Color",
           "current": false
         },
         {
-          "id": "group/wiki-The_Color",
-          "name": "The Color",
+          "id": "group/wiki-Gary_Gold_Smith",
+          "name": "Gary Gold Smith",
           "current": false
         }
       ],
@@ -119648,7 +119652,7 @@
         "instagram": "https://www.instagram.com/starlightboys_hantaei/",
         "weibo": "https://www.weibo.com/7946565427"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/7a/Han_Tae_I_Starlight_Boys_profile_photo_1.png/revision/latest/scale-to-width-down/281?cb=20240930085245",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b1/VOID_TAG_Tey_Lost_in_Seoul_City_concept_photo.png/revision/latest/scale-to-width-down/500?cb=20261222165411",
       "description": "Tey (테이) is a South Korean trainee under AStory. He is a member of the upcoming boy group VOID TAG. Born on January 15, 2004.",
       "rank": 6984,
       "sources": {
@@ -125341,8 +125345,8 @@
           "years": "2020-2024"
         },
         {
-          "id": "group/I-Z",
-          "name": "I:Z",
+          "id": "group/wiki-MyBling",
+          "name": "MyBling",
           "current": false
         },
         {
@@ -125351,8 +125355,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-MyBling",
-          "name": "MyBling",
+          "id": "group/I-Z",
+          "name": "I:Z",
           "current": false
         }
       ],
@@ -127880,13 +127884,13 @@
           "current": false
         },
         {
-          "id": "group/wiki-NXMERCY",
-          "name": "NXMERCY",
+          "id": "group/wiki-Challenger_(group)",
+          "name": "Challenger",
           "current": false
         },
         {
-          "id": "group/wiki-Challenger_(group)",
-          "name": "Challenger",
+          "id": "group/wiki-NXMERCY",
+          "name": "NXMERCY",
           "current": false
         }
       ],
@@ -137226,13 +137230,13 @@
           "current": false
         },
         {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
           "current": false
         }
       ],
@@ -137872,13 +137876,13 @@
           "years": "2016-2017"
         },
         {
-          "id": "group/wiki-BANGTAN_PINK",
-          "name": "BANGTAN PINK",
+          "id": "group/wiki-Edaho",
+          "name": "Edaho",
           "current": false
         },
         {
-          "id": "group/wiki-Edaho",
-          "name": "Edaho",
+          "id": "group/wiki-BANGTAN_PINK",
+          "name": "BANGTAN PINK",
           "current": false
         }
       ],
@@ -149003,7 +149007,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/hy30ngjun/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/9c/CRAVITY_Hyeongjun_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034447",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/77/CRAVITY_Hyeongjun_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20261222162206",
       "description": "Hyeongjun (형준) is a South Korean singer and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY and a former member of the project boy group X1.",
       "rank": 326,
       "sources": {
@@ -155188,9 +155192,9 @@
       },
       "socials": {
         "instagram": "https://www.instagram.com/hyunjinab/",
-        "tiktok": "https://www.tiktok.com/@by.aeong",
+        "tiktok": "https://www.tiktok.com/@hyunjinab.official",
         "x": "https://twitter.com/triangle_enm",
-        "youtube": "https://www.youtube.com/@hyunjinaeong"
+        "youtube": "https://www.youtube.com/@hyunjinab_official"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/d/dd/LATENCY_HyunJin_Late_O%27_Clock_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20260311142356",
       "description": "HyunJin (Korean: 현진; Japanese: ヒョンジン; Chinese: 贤真) is a South Korean singer, musician, lyricist and actress under her own agency TRIANGLE Enm. She is the leader of the girl group Loossemble and a member of the girl group LOONA and its first sub-unit LOONA 1/3. She is also a former member of the girl band LATENCY and the project girl group TDYA.",
@@ -158299,13 +158303,13 @@
           "years": "2006-2009"
         },
         {
-          "id": "group/wiki-XING_ARIA",
-          "name": "XING ARIA",
+          "id": "group/wiki-XING_HARMONY",
+          "name": "XING HARMONY",
           "current": false
         },
         {
-          "id": "group/wiki-XING_HARMONY",
-          "name": "XING HARMONY",
+          "id": "group/wiki-XING_ARIA",
+          "name": "XING ARIA",
           "current": false
         },
         {
@@ -169733,6 +169737,11 @@
           "years": "2018-present"
         },
         {
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
+          "current": false
+        },
+        {
           "id": "group/wiki-GET.T",
           "name": "GET.T",
           "current": false
@@ -169745,11 +169754,6 @@
         {
           "id": "group/wiki-PURE-L",
           "name": "PURE-L",
-          "current": false
-        },
-        {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
           "current": false
         }
       ],
@@ -174298,14 +174302,14 @@
           "current": true
         },
         {
-          "id": "group/Q48937388",
-          "name": "BOYS24",
-          "current": false
-        },
-        {
           "id": "group/wiki-BE:MIN",
           "name": "BE:MIN",
           "current": true
+        },
+        {
+          "id": "group/Q48937388",
+          "name": "BOYS24",
+          "current": false
         }
       ],
       "positions": [
@@ -176666,13 +176670,13 @@
           "years": "2012-2013"
         },
         {
-          "id": "group/wiki-Sweety_(group)",
-          "name": "Sweety",
+          "id": "group/wiki-Uniteen",
+          "name": "Uniteen",
           "current": false
         },
         {
-          "id": "group/wiki-Uniteen",
-          "name": "Uniteen",
+          "id": "group/wiki-Sweety_(group)",
+          "name": "Sweety",
           "current": false
         }
       ],
@@ -177297,7 +177301,7 @@
       "fandom": {
         "name": "WHIZ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/ca/The_Wind_Jang_Hyoun_Joon_Second_Wind_-_The_Wind_Sound_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261220152102",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/3/32/The_Wind_Jang_Hyoun_Joon_Second_Wind_-_The_Wind_Sound_concept_photo_4.png/revision/latest/scale-to-width-down/333?cb=20261222165310",
       "description": "Jang Hyoun Joon (장현준) is a South Korean singer under With US Entertainment. He is the maknae of the boy group The Wind.",
       "rank": 877,
       "sources": {
@@ -185754,8 +185758,13 @@
       "hometown": "Anyang, Gyeonggi-do",
       "companies": [
         {
+          "name": "NEXUS ENM",
+          "start": "2025"
+        },
+        {
           "name": "J,WIDE-Company",
-          "start": "2019"
+          "start": "2019",
+          "end": "2024"
         },
         {
           "name": "Banana Culture",
@@ -185823,7 +185832,7 @@
         "youtube": "https://www.youtube.com/channel/UCyc188jl0-FikIgPqT1KaeQ"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/d/da/Jeonghwa_2025_profile_photo_%282%29.png/revision/latest/scale-to-width-down/393?cb=20260510160409",
-      "description": "Jeonghwa (정화; also spelled as Junghwa) is a South Korean singer and actress under J,WIDE-Company. She is the maknae of the girl group EXID.",
+      "description": "Jeonghwa (정화; also spelled as Junghwa) is a South Korean singer and actress under NEXUS ENM. She is the maknae of the girl group EXID.",
       "rank": 596,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Jeonghwa",
@@ -188083,13 +188092,13 @@
           "years": "2019-2023"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -197509,13 +197518,13 @@
           "years": "2019-2023"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -198659,6 +198668,11 @@
           "years": "2018-present"
         },
         {
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
+          "current": false
+        },
+        {
           "id": "group/wiki-GET.T",
           "name": "GET.T",
           "current": false
@@ -198671,11 +198685,6 @@
         {
           "id": "group/wiki-PURE-L",
           "name": "PURE-L",
-          "current": false
-        },
-        {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
           "current": false
         }
       ],
@@ -218762,14 +218771,14 @@
       ],
       "groups": [
         {
-          "id": "group/Q63137609",
-          "name": "ASTIN",
-          "current": false
-        },
-        {
           "id": "group/wiki-KOKOON",
           "name": "KOKOON",
           "current": true
+        },
+        {
+          "id": "group/Q63137609",
+          "name": "ASTIN",
+          "current": false
         }
       ],
       "positions": [
@@ -219371,7 +219380,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/jun9mok00/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/8/85/CRAVITY_Jungmo_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034448",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/e/e2/CRAVITY_Jungmo_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162200",
       "description": "Jungmo (정모) is a South Korean singer and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY.",
       "rank": 520,
       "sources": {
@@ -232199,13 +232208,13 @@
           "years": "2006-2009"
         },
         {
-          "id": "group/wiki-Popsicle_(group)",
-          "name": "Popsicle",
+          "id": "group/wiki-XING_HARMONY",
+          "name": "XING HARMONY",
           "current": false
         },
         {
-          "id": "group/wiki-XING_HARMONY",
-          "name": "XING HARMONY",
+          "id": "group/wiki-Popsicle_(group)",
+          "name": "Popsicle",
           "current": false
         }
       ],
@@ -236547,14 +236556,14 @@
           "years": "2006-2009"
         },
         {
-          "id": "group/wiki-UX1",
-          "name": "UX1",
-          "current": true
-        },
-        {
           "id": "group/wiki-UBEAT",
           "name": "uBEAT",
           "current": false
+        },
+        {
+          "id": "group/wiki-UX1",
+          "name": "UX1",
+          "current": true
         }
       ],
       "positions": [
@@ -251413,13 +251422,13 @@
       ],
       "groups": [
         {
-          "id": "group/BaBa",
-          "name": "BaBa",
+          "id": "group/Blue-Fox",
+          "name": "Blue Fox",
           "current": false
         },
         {
-          "id": "group/Blue-Fox",
-          "name": "Blue Fox",
+          "id": "group/BaBa",
+          "name": "BaBa",
           "current": false
         },
         {
@@ -252705,14 +252714,14 @@
           "current": false
         },
         {
-          "id": "group/wiki-YUMENITY",
-          "name": "YUMENITY",
-          "current": true
-        },
-        {
           "id": "group/ANTARES",
           "name": "ANTARES",
           "current": false
+        },
+        {
+          "id": "group/wiki-YUMENITY",
+          "name": "YUMENITY",
+          "current": true
         }
       ],
       "positions": [
@@ -279897,13 +279906,13 @@
           "years": "2012-2020"
         },
         {
-          "id": "group/wiki-White_Witch",
-          "name": "White Witch",
+          "id": "group/wiki-A.B.O.",
+          "name": "A.B.O.",
           "current": false
         },
         {
-          "id": "group/wiki-A.B.O.",
-          "name": "A.B.O.",
+          "id": "group/wiki-White_Witch",
+          "name": "White Witch",
           "current": false
         }
       ],
@@ -284727,7 +284736,7 @@
       "languages": [
         "Korean"
       ],
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/8/85/HAWW_Louii_How_R_U_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20230218155838",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/56/VOID_TAG_Z_Lost_in_Seoul_City_concept_photo.png/revision/latest/scale-to-width-down/500?cb=20261222165412",
       "description": "Z (제트), formerly known as Park Seong-hoon (박성훈) or Louii (루이) is a South Korean singer and lyricist under AStory. He is a member of the upcoming boy group VOID TAG. He is a former member of the boy group HAWW.",
       "rank": 4853,
       "sources": {
@@ -286010,7 +286019,7 @@
         "instagram": "https://www.instagram.com/luuc_ida/",
         "weverse": "https://weverse.io/wooah/profile/406ce8cdf0321afb462da0f782e9c15e"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/3/37/WOOAH_Lucy_Summer_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20260708141630",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/0f/WOOAH_Lucy_Wish_With_W_Vol.5_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261222165444",
       "description": "Lucy (Korean: 루시; Japanese: ルーシー) is a South Korean rapper, dancer, and former child actress under H Music Entertainment. She is a member of the girl group WOOAH.",
       "rank": 813,
       "sources": {
@@ -292553,13 +292562,13 @@
           "years": "2024-present"
         },
         {
-          "id": "group/DNA",
-          "name": "DNA",
+          "id": "group/wiki-OF'CORE",
+          "name": "OF'CORE",
           "current": true
         },
         {
-          "id": "group/wiki-OF'CORE",
-          "name": "OF'CORE",
+          "id": "group/DNA",
+          "name": "DNA",
           "current": true
         }
       ],
@@ -294067,14 +294076,14 @@
           "years": "2011"
         },
         {
-          "id": "group/Bubble-X",
-          "name": "Bubble X",
-          "current": true
-        },
-        {
           "id": "group/wiki-Diamond_Queen",
           "name": "Diamond Queen",
           "current": false
+        },
+        {
+          "id": "group/Bubble-X",
+          "name": "Bubble X",
+          "current": true
         }
       ],
       "positions": [
@@ -298690,7 +298699,8 @@
         }
       ],
       "positions": [
-        "Main Dancer"
+        "Main Dancer",
+        "Maknae"
       ],
       "languages": [
         "Japanese",
@@ -301296,13 +301306,13 @@
           "years": "2020-2021"
         },
         {
-          "id": "group/wiki-Daystar_(group)",
-          "name": "Daystar",
+          "id": "group/wiki-On_Top",
+          "name": "On Top",
           "current": true
         },
         {
-          "id": "group/wiki-On_Top",
-          "name": "On Top",
+          "id": "group/wiki-Daystar_(group)",
+          "name": "Daystar",
           "current": true
         }
       ],
@@ -302723,7 +302733,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/min_h.ee/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b7/CRAVITY_Minhee_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034449",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/f/fc/CRAVITY_Minhee_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162206",
       "description": "Minhee (민희) is a South Korean singer and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY and a former member of the project boy group X1.",
       "rank": 368,
       "sources": {
@@ -303669,13 +303679,13 @@
       ],
       "groups": [
         {
-          "id": "group/Q55729945",
-          "name": "BAIKAL",
+          "id": "group/wiki-NPI",
+          "name": "NPI",
           "current": false
         },
         {
-          "id": "group/wiki-NPI",
-          "name": "NPI",
+          "id": "group/Q55729945",
+          "name": "BAIKAL",
           "current": false
         }
       ],
@@ -307850,7 +307860,7 @@
         "spotify": "https://open.spotify.com/artist/5f7yOufYIim8S4qQg3m0Aw",
         "weverse": "https://weverse.io/wooah/profile/578c28ecd0cd9a2d20c8c0badaa09e23"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/a7/WOOAH_Minseo_Summer_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20260708141634",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/c2/WOOAH_Minseo_Wish_With_W_Vol.5_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261222165421",
       "description": "Minseo (Korean: 민서; Japanese: ミンソ) is a South Korean singer and dancer under H Music Entertainment. She is the maknae of the girl group WOOAH.",
       "rank": 510,
       "sources": {
@@ -309358,14 +309368,14 @@
           "years": "2010-2017"
         },
         {
-          "id": "group/Q10863632",
-          "name": "ZE:A-FIVE",
-          "current": true
-        },
-        {
           "id": "group/wiki-ZE:A_J",
           "name": "ZE:A J",
           "current": false
+        },
+        {
+          "id": "group/Q10863632",
+          "name": "ZE:A-FIVE",
+          "current": true
         }
       ],
       "positions": [
@@ -322001,14 +322011,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-EVERMORE_MUSE",
-          "name": "EVERMORE MUSE",
-          "current": false
-        },
-        {
           "id": "group/Q140106482",
           "name": "Hiipe Princess",
           "current": true
+        },
+        {
+          "id": "group/wiki-EVERMORE_MUSE",
+          "name": "EVERMORE MUSE",
+          "current": false
         }
       ],
       "positions": [
@@ -322696,7 +322706,7 @@
         "spotify": "https://open.spotify.com/artist/7eAbY700J7KeGj2q2nEWF5",
         "weverse": "https://weverse.io/wooah/profile/287797a9070d1c7b9276b68aa2aae940"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/1/1a/IRION_Aji_Memoria_concept_photo_6.png/revision/latest/scale-to-width-down/333?cb=20260714145625",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/74/WOOAH_Nana_Wish_With_W_Vol.5_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261222165446",
       "description": "Nana (Korean: 나나; Japanese: ナナ) is a South Korean singer, actress, and MC under H Music Entertainment. She is the leader of the girl group WOOAH and a former member of the project girl group EL7Z UP.",
       "rank": 243,
       "sources": {
@@ -333037,14 +333047,14 @@
           "current": false
         },
         {
-          "id": "group/Q9136905",
-          "name": "A'ST1",
-          "current": false
-        },
-        {
           "id": "group/Q125200752",
           "name": "허용별",
           "current": true
+        },
+        {
+          "id": "group/Q9136905",
+          "name": "A'ST1",
+          "current": false
         }
       ],
       "positions": [
@@ -337490,11 +337500,13 @@
         "code": "kr"
       },
       "socials": {
+        "deezer": "https://www.deezer.com/artist/72203632",
         "instagram": "https://www.instagram.com/the_oyeon",
         "spotify": "https://open.spotify.com/artist/70Bw6088swdPQR9ryUJ8Q9",
         "tiktok": "https://www.tiktok.com/@the_oyeon",
         "youtube": "https://www.youtube.com/channel/UC6hto2nFc2_91x2htWqoSGw"
       },
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/17c51612d96564369e345e50880dd6df/1000x1000-000000-80-0-0.jpg",
       "description": "Oyeon is a South Korean singer-songwriter under CREATIVUS. She made her solo debut on August 21, 2019 with the digital single \"Stay With Me\".",
       "rank": 5796,
       "sources": {
@@ -339312,7 +339324,7 @@
       "fandom": {
         "name": "WHIZ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/d/d9/The_Wind_Park_Hayuchan_Second_Wind_-_The_Wind_Sound_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261220152108",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/a3/The_Wind_Park_Hayuchan_Second_Wind_-_The_Wind_Sound_concept_photo_4.png/revision/latest/scale-to-width-down/333?cb=20261222165303",
       "description": "Park Hayuchan (박하유찬) is a South Korean singer under With US Entertainment. He is a member of the boy group The Wind.",
       "rank": 1678,
       "sources": {
@@ -365122,13 +365134,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Happyface_Girls",
-          "name": "Happyface Girls",
+          "id": "group/Witchers",
+          "name": "Witchers",
           "current": false
         },
         {
-          "id": "group/Witchers",
-          "name": "Witchers",
+          "id": "group/wiki-Happyface_Girls",
+          "name": "Happyface Girls",
           "current": false
         }
       ],
@@ -378184,8 +378196,8 @@
           "years": "2019-present"
         },
         {
-          "id": "group/wiki-Underdog",
-          "name": "Underdog",
+          "id": "group/wiki-ONE_A_DAY_(2019_group)",
+          "name": "ONE A DAY",
           "current": false
         },
         {
@@ -378194,13 +378206,13 @@
           "current": false
         },
         {
-          "id": "group/wiki-ONE_A_DAY_(2019_group)",
-          "name": "ONE A DAY",
+          "id": "group/wiki-Hi5",
+          "name": "Hi5",
           "current": false
         },
         {
-          "id": "group/wiki-Hi5",
-          "name": "Hi5",
+          "id": "group/wiki-Underdog",
+          "name": "Underdog",
           "current": false
         }
       ],
@@ -384130,13 +384142,13 @@
           "years": "2017-2019"
         },
         {
-          "id": "group/wiki-FLORET",
-          "name": "FLORET",
+          "id": "group/wiki-C_On_H",
+          "name": "C On H",
           "current": false
         },
         {
-          "id": "group/wiki-C_On_H",
-          "name": "C On H",
+          "id": "group/wiki-FLORET",
+          "name": "FLORET",
           "current": false
         },
         {
@@ -389413,13 +389425,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-PURE-L",
-          "name": "PURE-L",
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
           "current": false
         },
         {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
+          "id": "group/wiki-PURE-L",
+          "name": "PURE-L",
           "current": false
         }
       ],
@@ -391527,7 +391539,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/_minanism/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/1/11/CRAVITY_Seongmin_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034449",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/59/CRAVITY_Seongmin_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162206",
       "description": "Seongmin (성민) is a South Korean singer and lyricist under Starship Entertainment. He is the maknae of the boy group CRAVITY.",
       "rank": 503,
       "sources": {
@@ -394654,7 +394666,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/sserimiress/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b4/CRAVITY_Serim_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034449",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/5f/CRAVITY_Serim_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162202",
       "description": "Serim (세림) is a South Korean rapper and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY.",
       "rank": 431,
       "sources": {
@@ -406567,7 +406579,7 @@
         "instagram": "https://www.instagram.com/tbxh.3/",
         "x": "https://twitter.com/ghygcn__"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b0/Hi-Fi_Un%21corn_Shuto_Crack_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261124142630",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/09/Hi-Fi_Un%21corn_Shuto_What_If_You_concept_photo_2.png/revision/latest/scale-to-width-down/333?cb=20261222162319",
       "description": "Shuto (Korean: 슈토; Japanese: 崇人) is Japanese singer under FNC Entertainment. He is a member of the boy band Hi-Fi Un!corn.",
       "rank": 4727,
       "sources": {
@@ -413921,14 +413933,14 @@
           "years": "2012-2021"
         },
         {
-          "id": "group/wiki-Soda_Bomb",
-          "name": "Soda Bomb",
-          "current": false
-        },
-        {
           "id": "group/wiki-Duo_Flo",
           "name": "Duo Flo",
           "current": true
+        },
+        {
+          "id": "group/wiki-Soda_Bomb",
+          "name": "Soda Bomb",
+          "current": false
         }
       ],
       "positions": [
@@ -424130,7 +424142,7 @@
         "instagram": "https://www.instagram.com/sora_s83s/",
         "weverse": "https://weverse.io/wooah/profile/1a0790fc97ab2226299e0be040d37131"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/a2/WOOAH_Sora_Summer_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20260708141626",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/aa/WOOAH_Sora_Wish_With_W_Vol.5_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261222165441",
       "description": "Sora (Korean: 소라; Japanese: ソラ) is a Japanese singer under H Music Entertainment. She is a member of the girl group WOOAH.",
       "rank": 637,
       "sources": {
@@ -436857,13 +436869,13 @@
           "years": "2016-2021,2024-present"
         },
         {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
+          "id": "group/wiki-ESQ",
+          "name": "ESQ",
           "current": false
         },
         {
-          "id": "group/wiki-ESQ",
-          "name": "ESQ",
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
           "current": false
         }
       ],
@@ -443243,13 +443255,13 @@
           "years": "2010-2017"
         },
         {
-          "id": "group/wiki-ZE:A_J",
-          "name": "ZE:A J",
+          "id": "group/wiki-1989_(duo)",
+          "name": "1989",
           "current": false
         },
         {
-          "id": "group/wiki-1989_(duo)",
-          "name": "1989",
+          "id": "group/wiki-ZE:A_J",
+          "name": "ZE:A J",
           "current": false
         },
         {
@@ -444821,7 +444833,7 @@
         "instagram": "https://www.instagram.com/tae_miinnn/",
         "youtube": "https://www.youtube.com/channel/UCEyPe6DOgNyilFQj6hPSIRg"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/56/Hi-Fi_Un%21corn_Taemin_Crack_concept_photo_2.png/revision/latest/scale-to-width-down/333?cb=20261124142628",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/c8/Hi-Fi_Un%21corn_Taemin_What_If_You_concept_photo_2.png/revision/latest/scale-to-width-down/333?cb=20261222162321",
       "description": "Taemin (Korean: 태민; Japanese: テミン) is South Korean singer and musician under FNC Entertainment. He is member of the boy band Hi-Fi Un!corn.",
       "rank": 4260,
       "sources": {
@@ -446695,7 +446707,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/mygallery.o0ty/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/54/CRAVITY_Taeyoung_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034449",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/5e/CRAVITY_Taeyoung_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162203",
       "description": "Taeyoung (태영) is a South Korean singer and lyricist under Starship Entertainment. He is a member of the boy group CRAVITY.",
       "rank": 419,
       "sources": {
@@ -449937,7 +449949,7 @@
       "fandom": {
         "name": "WHIZ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/70/The_Wind_Thanatorn_Second_Wind_-_The_Wind_Sound_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261220152104",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/74/The_Wind_Thanatorn_Second_Wind_-_The_Wind_Sound_concept_photo_4.png/revision/latest/scale-to-width-down/333?cb=20261222165317",
       "description": "Thanatorn (타나톤) is a Thai singer under With US Entertainment. He is a member of the boy group The Wind. Born on April 5, 2005. Debuted in 2023.",
       "rank": 1488,
       "sources": {
@@ -457106,7 +457118,7 @@
         "x": "https://x.com/LAVIN_SOUNDS",
         "youtube": "https://www.youtube.com/@TheVAHN"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/a8/LAVIN_Animated_concept_photo_5.png/revision/latest/scale-to-width-down/375?cb=20260218212854",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/0f/LAVIN_Holiday_concept_photo_1.png/revision/latest/scale-to-width-down/400?cb=20261223113634",
       "description": "LAVIN (래빈), formerly known as Vahn (반), is a South Korean rapper, singer-songwriter and producer under Pan Entertainment. He is a member of the boy group NINE.i and a former member of the pre-debut groups UTH, HNB and YOURS.",
       "rank": 1212,
       "sources": {
@@ -458130,13 +458142,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-White_Witch",
-          "name": "White Witch",
+          "id": "group/wiki-A.B.O.",
+          "name": "A.B.O.",
           "current": false
         },
         {
-          "id": "group/wiki-A.B.O.",
-          "name": "A.B.O.",
+          "id": "group/wiki-White_Witch",
+          "name": "White Witch",
           "current": false
         }
       ],
@@ -464292,7 +464304,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/hamdust_/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/0e/CRAVITY_Wonjin_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261123034448",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/d/d9/CRAVITY_Wonjin_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_1.png/revision/latest/scale-to-width-down/375?cb=20261222162203",
       "description": "Wonjin (원진) is a South Korean singer, lyricist and actor under Starship Entertainment. He is a member of the boy group CRAVITY.",
       "rank": 649,
       "sources": {
@@ -465916,7 +465928,7 @@
       "socials": {
         "instagram": "https://www.instagram.com/woooob.in/"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/6/6f/CRAVITY_Woobin_2027_Season%27s_Greetings_concept_photo_1.png/revision/latest/scale-to-width-down/500?cb=20261123034447",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b0/CRAVITY_Woobin_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_concept_photo_2.png/revision/latest/scale-to-width-down/375?cb=20261222162201",
       "description": "Woobin (우빈) is a South Korean singer-songwriter under Starship Entertainment. He is a member of the boy group CRAVITY.",
       "rank": 727,
       "sources": {
@@ -466077,13 +466089,13 @@
           "years": "2023-2024"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -469149,7 +469161,7 @@
         "spotify": "https://open.spotify.com/artist/32v1AQMVgVG4PJ9jXWQS5l",
         "weverse": "https://weverse.io/wooah/profile/ce731ac8ed27380b2a1c134ab0f16928"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/6/67/WOOAH_Wooyeon_Summer_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20260708141612",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/e/ee/WOOAH_Wooyeon_Wish_With_W_Vol.5_concept_photo_1.png/revision/latest/scale-to-width-down/333?cb=20261222165440",
       "description": "Wooyeon (Korean: 우연; Japanese: ウヨン) is a South Korean singer and actress under H Music Entertainment. She is a member of the girl group WOOAH.",
       "rank": 422,
       "sources": {
@@ -469930,9 +469942,17 @@
       "names": {
         "korean": "우무티",
         "japanese": "Wumuti",
-        "chinese": "Wumuti",
+        "chinese": "吾木提",
         "full": "Wúmùtí Tǔ'ěrxùn/Umut Tursun",
-        "native": "吾木提·吐尔逊/ئۇمۇت تۇرسۇن"
+        "native": "吾木提·吐尔逊/ئۇمۇت تۇرسۇن",
+        "aliases": [
+          "T.T",
+          "Titi",
+          "Umut Tursun",
+          "Xiaotizi",
+          "Xiwang",
+          "우무티 투얼쉰"
+        ]
       },
       "gender": "male",
       "active": true,
@@ -471389,13 +471409,13 @@
           "years": "2014-2015"
         },
         {
-          "id": "group/wiki-Girl2School",
-          "name": "Girl2School",
+          "id": "group/wiki-Shiny_Girls",
+          "name": "Shiny Girls",
           "current": false
         },
         {
-          "id": "group/wiki-Shiny_Girls",
-          "name": "Shiny Girls",
+          "id": "group/wiki-Girl2School",
+          "name": "Girl2School",
           "current": false
         }
       ],
@@ -477977,13 +477997,13 @@
           "years": "2017-2019"
         },
         {
-          "id": "group/Q96401398",
-          "name": "Red Square",
+          "id": "group/Q113016473",
+          "name": "ALDL",
           "current": false
         },
         {
-          "id": "group/Q113016473",
-          "name": "ALDL",
+          "id": "group/Q96401398",
+          "name": "Red Square",
           "current": false
         }
       ],
@@ -480737,13 +480757,13 @@
           "years": "2021-present"
         },
         {
-          "id": "group/wiki-Dream_Candy",
-          "name": "Dream Candy",
+          "id": "group/wiki-LUNA_KIDS",
+          "name": "LUNA KIDS",
           "current": false
         },
         {
-          "id": "group/wiki-LUNA_KIDS",
-          "name": "LUNA KIDS",
+          "id": "group/wiki-Dream_Candy",
+          "name": "Dream Candy",
           "current": false
         }
       ],
@@ -487912,13 +487932,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-I.G",
-          "name": "I.G",
+          "id": "group/Q61055764",
+          "name": "ONO GIRLZ",
           "current": false
         },
         {
-          "id": "group/Q61055764",
-          "name": "ONO GIRLZ",
+          "id": "group/wiki-I.G",
+          "name": "I.G",
           "current": false
         }
       ],
@@ -487929,7 +487949,7 @@
         "instagram": "https://www.instagram.com/ysl_ovely/"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/6/6a/Bang_Yesol_2025_profile_photo_1.png/revision/latest/scale-to-width-down/400?cb=20260509034400",
-      "description": "Yesol (예솔) is a South Korean former trainee. She is a former member of cancelled girl groups I.G and BLACKMAMBA. Formerly of I.G and ONO GIRLZ. Born on January 22, 1998.",
+      "description": "Yesol (예솔) is a South Korean former trainee. She is a former member of cancelled girl groups I.G and BLACKMAMBA. Formerly of ONO GIRLZ and I.G. Born on January 22, 1998.",
       "rank": 3151,
       "sources": {
         "kpopping": "https://kpopping.com/profiles/idol/Yesol2",
@@ -491313,14 +491333,14 @@
           "years": "1998-2019,2021-2024"
         },
         {
-          "id": "group/wiki-4MEN",
-          "name": "4MEN",
-          "current": false
-        },
-        {
           "id": "group/Q125200752",
           "name": "허용별",
           "current": true
+        },
+        {
+          "id": "group/wiki-4MEN",
+          "name": "4MEN",
+          "current": false
         },
         {
           "id": "group/Q98099397",
@@ -503061,13 +503081,13 @@
           "years": "2019-2023"
         },
         {
-          "id": "group/wiki-C_On_H",
-          "name": "C On H",
+          "id": "group/wiki-Be_on_new",
+          "name": "Be on new",
           "current": false
         },
         {
-          "id": "group/wiki-Be_on_new",
-          "name": "Be on new",
+          "id": "group/wiki-C_On_H",
+          "name": "C On H",
           "current": false
         }
       ],
@@ -512923,13 +512943,13 @@
           "years": "2023-2024"
         },
         {
-          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
-          "name": "Newkidd - Lemme Spoil U",
+          "id": "group/wiki-Newkidd02",
+          "name": "Newkidd02",
           "current": true
         },
         {
-          "id": "group/wiki-Newkidd02",
-          "name": "Newkidd02",
+          "id": "group/wiki-Newkidd_-_Lemme_Spoil_U",
+          "name": "Newkidd - Lemme Spoil U",
           "current": true
         }
       ],
@@ -513197,13 +513217,13 @@
           "years": "2014-2019"
         },
         {
-          "id": "group/Leader-S-G",
-          "name": "Leader'S G",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-G",
+          "name": "Leader'S G",
           "current": false
         }
       ],
@@ -520483,13 +520503,13 @@
           "years": "2016-2021,2024-present"
         },
         {
-          "id": "group/wiki-PUREBOY",
-          "name": "PUREBOY",
+          "id": "group/wiki-PURE",
+          "name": "PURE",
           "current": false
         },
         {
-          "id": "group/wiki-PURE",
-          "name": "PURE",
+          "id": "group/wiki-PUREBOY",
+          "name": "PUREBOY",
           "current": false
         }
       ],
@@ -524943,13 +524963,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
           "current": false
         }
       ],
@@ -525282,14 +525302,14 @@
       ],
       "groups": [
         {
-          "id": "group/W3WAY",
-          "name": "W3WAY",
-          "current": true
-        },
-        {
           "id": "group/wiki-WHIT3",
           "name": "WHIT3",
           "current": false
+        },
+        {
+          "id": "group/W3WAY",
+          "name": "W3WAY",
+          "current": true
         }
       ],
       "positions": [
@@ -525823,13 +525843,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-ICECREAM_(group)",
-          "name": "ICECREAM",
+          "id": "group/wiki-SHADOW_(group)",
+          "name": "SHADOW",
           "current": true
         },
         {
-          "id": "group/wiki-SHADOW_(group)",
-          "name": "SHADOW",
+          "id": "group/wiki-ICECREAM_(group)",
+          "name": "ICECREAM",
           "current": true
         }
       ],
@@ -526056,13 +526076,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-SAVE_(group)",
-          "name": "SAVE",
+          "id": "group/wiki-Challenger_(group)",
+          "name": "Challenger",
           "current": false
         },
         {
-          "id": "group/wiki-Challenger_(group)",
-          "name": "Challenger",
+          "id": "group/wiki-SAVE_(group)",
+          "name": "SAVE",
           "current": false
         }
       ],
@@ -528116,14 +528136,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-ALLART_BOYZ",
-          "name": "ALLART BOYZ",
-          "current": false
-        },
-        {
           "id": "group/wiki-GENUS",
           "name": "GENUS",
           "current": true
+        },
+        {
+          "id": "group/wiki-ALLART_BOYZ",
+          "name": "ALLART BOYZ",
+          "current": false
         }
       ],
       "positions": [
@@ -528254,13 +528274,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-LILAI",
-          "name": "LILAI",
+          "id": "group/wiki-Martini",
+          "name": "Martini",
           "current": false
         },
         {
-          "id": "group/wiki-Martini",
-          "name": "Martini",
+          "id": "group/wiki-LILAI",
+          "name": "LILAI",
           "current": false
         }
       ],
@@ -528537,11 +528557,16 @@
           "end": "2013"
         },
         {
-          "name": "Sponge Entertainment",
+          "name": "Direct By",
           "start": "2008"
         }
       ],
       "groups": [
+        {
+          "id": "group/wiki-R-eaL",
+          "name": "R-eaL",
+          "current": false
+        },
         {
           "id": "group/Q5367557",
           "name": "Shu-I",
@@ -528550,11 +528575,6 @@
         {
           "id": "group/wiki-ZEUS",
           "name": "ZEUS",
-          "current": false
-        },
-        {
-          "id": "group/wiki-R-eaL",
-          "name": "R-eaL",
           "current": false
         }
       ],
@@ -528812,11 +528832,6 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-B.Crown",
-          "name": "B.Crown",
-          "current": false
-        },
-        {
           "id": "group/wiki-PURE",
           "name": "PURE",
           "current": false
@@ -528824,6 +528839,11 @@
         {
           "id": "group/wiki-BARA",
           "name": "BARA",
+          "current": false
+        },
+        {
+          "id": "group/wiki-B.Crown",
+          "name": "B.Crown",
           "current": false
         }
       ],
@@ -531834,13 +531854,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S-N",
-          "name": "Leader'S N",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-N",
+          "name": "Leader'S N",
           "current": false
         }
       ],
@@ -532156,13 +532176,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-RE:KIDS_BLOOM",
-          "name": "RE:KIDS BLOOM",
+          "id": "group/wiki-KIDOLS",
+          "name": "KIDOLS",
           "current": false
         },
         {
-          "id": "group/wiki-KIDOLS",
-          "name": "KIDOLS",
+          "id": "group/wiki-RE:KIDS_BLOOM",
+          "name": "RE:KIDS BLOOM",
           "current": false
         }
       ],
@@ -532577,13 +532597,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Villain_(group)",
-          "name": "Villain",
+          "id": "group/wiki-APACE",
+          "name": "APACE",
           "current": true
         },
         {
-          "id": "group/wiki-APACE",
-          "name": "APACE",
+          "id": "group/wiki-Villain_(group)",
+          "name": "Villain",
           "current": true
         }
       ],
@@ -532699,13 +532719,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Daystar_(group)",
-          "name": "Daystar",
+          "id": "group/wiki-On_Top",
+          "name": "On Top",
           "current": true
         },
         {
-          "id": "group/wiki-On_Top",
-          "name": "On Top",
+          "id": "group/wiki-Daystar_(group)",
+          "name": "Daystar",
           "current": true
         }
       ],
@@ -533240,13 +533260,13 @@
       ],
       "groups": [
         {
-          "id": "group/GLX",
-          "name": "GLX",
+          "id": "group/wiki-HARANA",
+          "name": "HARANA",
           "current": false
         },
         {
-          "id": "group/wiki-HARANA",
-          "name": "HARANA",
+          "id": "group/GLX",
+          "name": "GLX",
           "current": false
         }
       ],
@@ -534577,6 +534597,11 @@
       ],
       "groups": [
         {
+          "id": "group/Flossom",
+          "name": "Flossom",
+          "current": false
+        },
+        {
           "id": "group/Dimepiece",
           "name": "Dimepiece",
           "current": false
@@ -534584,11 +534609,6 @@
         {
           "id": "group/ZZBae",
           "name": "ZZBae",
-          "current": false
-        },
-        {
-          "id": "group/Flossom",
-          "name": "Flossom",
           "current": false
         }
       ],
@@ -535276,13 +535296,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Honeysh",
+          "name": "Honeysh",
           "current": false
         },
         {
-          "id": "group/wiki-Honeysh",
-          "name": "Honeysh",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         }
       ],
@@ -537183,13 +537203,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-White_Witch",
-          "name": "White Witch",
+          "id": "group/wiki-A.B.O.",
+          "name": "A.B.O.",
           "current": false
         },
         {
-          "id": "group/wiki-A.B.O.",
-          "name": "A.B.O.",
+          "id": "group/wiki-White_Witch",
+          "name": "White Witch",
           "current": false
         }
       ],
@@ -539102,13 +539122,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Hidden",
-          "name": "Hidden",
+          "id": "group/wiki-EASTONE",
+          "name": "EASTONE",
           "current": false
         },
         {
-          "id": "group/wiki-EASTONE",
-          "name": "EASTONE",
+          "id": "group/wiki-Hidden",
+          "name": "Hidden",
           "current": false
         }
       ],
@@ -539691,11 +539711,16 @@
           "end": "2013"
         },
         {
-          "name": "Sponge Entertainment",
+          "name": "Direct By",
           "start": "2008"
         }
       ],
       "groups": [
+        {
+          "id": "group/wiki-R-eaL",
+          "name": "R-eaL",
+          "current": false
+        },
         {
           "id": "group/Q5367557",
           "name": "Shu-I",
@@ -539704,11 +539729,6 @@
         {
           "id": "group/wiki-ZEUS",
           "name": "ZEUS",
-          "current": false
-        },
-        {
-          "id": "group/wiki-R-eaL",
-          "name": "R-eaL",
           "current": false
         }
       ],
@@ -540122,13 +540142,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Girl2School",
-          "name": "Girl2School",
+          "id": "group/wiki-Pascol",
+          "name": "Pascol",
           "current": false
         },
         {
-          "id": "group/wiki-Pascol",
-          "name": "Pascol",
+          "id": "group/wiki-Girl2School",
+          "name": "Girl2School",
           "current": false
         }
       ],
@@ -542742,13 +542762,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-SHADOW_(group)",
-          "name": "SHADOW",
+          "id": "group/wiki-TOP_GIRL",
+          "name": "TOP GIRL",
           "current": true
         },
         {
-          "id": "group/wiki-TOP_GIRL",
-          "name": "TOP GIRL",
+          "id": "group/wiki-SHADOW_(group)",
+          "name": "SHADOW",
           "current": true
         }
       ],
@@ -543771,11 +543791,6 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Zetta",
-          "name": "Zetta",
-          "current": false
-        },
-        {
           "id": "group/wiki-GMOST",
           "name": "GMOST",
           "current": false
@@ -543783,6 +543798,11 @@
         {
           "id": "group/wiki-G2B",
           "name": "G2B",
+          "current": false
+        },
+        {
+          "id": "group/wiki-Zetta",
+          "name": "Zetta",
           "current": false
         }
       ],
@@ -545373,13 +545393,13 @@
       "debutDate": "1988-06",
       "groups": [
         {
-          "id": "group/wiki-TAMTAM",
-          "name": "TAMTAM",
+          "id": "group/Settorae",
+          "name": "Settorae",
           "current": false
         },
         {
-          "id": "group/Settorae",
-          "name": "Settorae",
+          "id": "group/wiki-TAMTAM",
+          "name": "TAMTAM",
           "current": false
         }
       ],
@@ -548273,8 +548293,8 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-FLORET",
-          "name": "FLORET",
+          "id": "group/wiki-C_On_H",
+          "name": "C On H",
           "current": false
         },
         {
@@ -548283,8 +548303,8 @@
           "current": false
         },
         {
-          "id": "group/wiki-C_On_H",
-          "name": "C On H",
+          "id": "group/wiki-FLORET",
+          "name": "FLORET",
           "current": false
         }
       ],
@@ -550463,13 +550483,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Imp",
-          "name": "Imp",
+          "id": "group/Fever",
+          "name": "Fever",
           "current": false
         },
         {
-          "id": "group/Fever",
-          "name": "Fever",
+          "id": "group/wiki-Imp",
+          "name": "Imp",
           "current": false
         }
       ],
@@ -552097,14 +552117,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Monster_(duo)",
-          "name": "Monster",
-          "current": false
-        },
-        {
           "id": "group/wiki-6_to_8",
           "name": "6 to 8",
           "current": true
+        },
+        {
+          "id": "group/wiki-Monster_(duo)",
+          "name": "Monster",
+          "current": false
         }
       ],
       "socials": {
@@ -553425,14 +553445,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Little_Muse",
-          "name": "Little Muse",
-          "current": true
-        },
-        {
           "id": "group/Chocofive",
           "name": "Chocofive",
           "current": false
+        },
+        {
+          "id": "group/wiki-Little_Muse",
+          "name": "Little Muse",
+          "current": true
         }
       ],
       "positions": [
@@ -553804,13 +553824,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-MADE_(group)",
-          "name": "MADE",
+          "id": "group/wiki-AIRPLANE_(group)",
+          "name": "AIRPLANE",
           "current": false
         },
         {
-          "id": "group/wiki-AIRPLANE_(group)",
-          "name": "AIRPLANE",
+          "id": "group/wiki-MADE_(group)",
+          "name": "MADE",
           "current": false
         }
       ],
@@ -555081,14 +555101,14 @@
       ],
       "groups": [
         {
-          "id": "group/AVION",
-          "name": "AVION",
-          "current": true
-        },
-        {
           "id": "group/Q28700112",
           "name": "The Legend",
           "current": false
+        },
+        {
+          "id": "group/AVION",
+          "name": "AVION",
+          "current": true
         }
       ],
       "fandom": {
@@ -555841,13 +555861,13 @@
           "current": false
         },
         {
-          "id": "group/wiki-Monster_(duo)",
-          "name": "Monster",
+          "id": "group/wiki-Gary_Gold_Smith",
+          "name": "Gary Gold Smith",
           "current": false
         },
         {
-          "id": "group/wiki-Gary_Gold_Smith",
-          "name": "Gary Gold Smith",
+          "id": "group/wiki-Monster_(duo)",
+          "name": "Monster",
           "current": false
         }
       ],
@@ -556374,13 +556394,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Meringue_Cookie",
-          "name": "Meringue Cookie",
+          "id": "group/wiki-LUNA_KIDS",
+          "name": "LUNA KIDS",
           "current": false
         },
         {
-          "id": "group/wiki-LUNA_KIDS",
-          "name": "LUNA KIDS",
+          "id": "group/wiki-Meringue_Cookie",
+          "name": "Meringue Cookie",
           "current": false
         }
       ],
@@ -558408,13 +558428,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-RE:KIDS_BLOOM",
-          "name": "RE:KIDS BLOOM",
+          "id": "group/YOUNGEST",
+          "name": "YOUNGEST",
           "current": false
         },
         {
-          "id": "group/YOUNGEST",
-          "name": "YOUNGEST",
+          "id": "group/wiki-RE:KIDS_BLOOM",
+          "name": "RE:KIDS BLOOM",
           "current": false
         }
       ],
@@ -559080,13 +559100,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Girl_Hood",
+          "name": "Girl Hood",
           "current": false
         },
         {
-          "id": "group/wiki-Girl_Hood",
-          "name": "Girl Hood",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         }
       ],
@@ -559327,14 +559347,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-KIDOLS",
-          "name": "KIDOLS",
-          "current": true
-        },
-        {
           "id": "group/wiki-Dream_Candy",
           "name": "Dream Candy",
           "current": false
+        },
+        {
+          "id": "group/wiki-KIDOLS",
+          "name": "KIDOLS",
+          "current": true
         }
       ],
       "positions": [
@@ -559452,14 +559472,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-NewKin",
-          "name": "NewKin",
-          "current": true
-        },
-        {
           "id": "group/QI-X",
           "name": "QI.X",
           "current": false
+        },
+        {
+          "id": "group/wiki-NewKin",
+          "name": "NewKin",
+          "current": true
         }
       ],
       "positions": [
@@ -559723,14 +559743,14 @@
       ],
       "groups": [
         {
-          "id": "group/Q24239404",
-          "name": "Black Eyed Pilseung",
-          "current": false
-        },
-        {
           "id": "group/wiki-Someday_(group)",
           "name": "Someday",
           "current": true
+        },
+        {
+          "id": "group/Q24239404",
+          "name": "Black Eyed Pilseung",
+          "current": false
         }
       ],
       "socials": {
@@ -562175,13 +562195,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-ICECREAM_(group)",
-          "name": "ICECREAM",
+          "id": "group/wiki-SHADOW_(group)",
+          "name": "SHADOW",
           "current": true
         },
         {
-          "id": "group/wiki-SHADOW_(group)",
-          "name": "SHADOW",
+          "id": "group/wiki-ICECREAM_(group)",
+          "name": "ICECREAM",
           "current": true
         }
       ],
@@ -562433,13 +562453,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Magic_Girl",
-          "name": "Magic Girl",
+          "id": "group/wiki-SHADOW_(group)",
+          "name": "SHADOW",
           "current": true
         },
         {
-          "id": "group/wiki-SHADOW_(group)",
-          "name": "SHADOW",
+          "id": "group/wiki-Magic_Girl",
+          "name": "Magic Girl",
           "current": true
         }
       ],
@@ -563191,14 +563211,14 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-KAILAS",
-          "name": "KAILAS",
-          "current": true
-        },
-        {
           "id": "group/wiki-Nonstop_(group)",
           "name": "Nonstop",
           "current": false
+        },
+        {
+          "id": "group/wiki-KAILAS",
+          "name": "KAILAS",
+          "current": true
         }
       ],
       "socials": {
@@ -563533,13 +563553,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-LILAI",
-          "name": "LILAI",
+          "id": "group/wiki-Martini",
+          "name": "Martini",
           "current": false
         },
         {
-          "id": "group/wiki-Martini",
-          "name": "Martini",
+          "id": "group/wiki-LILAI",
+          "name": "LILAI",
           "current": false
         }
       ],
@@ -564685,7 +564705,7 @@
           "hex": "#599566"
         }
       ],
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/4/49/BEGRITZ_Sini_2026_profile_photo.png/revision/latest/scale-to-width-down/500?cb=20261128021952",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/c6/BEGRITZ_Sini_Snow_in_Summer_concept_photo.png/revision/latest/scale-to-width-down/375?cb=20261222162023",
       "description": "Sini (신의) is a South Korean virtual singer under DNABLE. He is a member of the virtual boy group BEGRITZ.",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/Sini"
@@ -565944,13 +565964,13 @@
       ],
       "groups": [
         {
-          "id": "group/Chaness",
-          "name": "Chaness",
+          "id": "group/LPG",
+          "name": "LPG",
           "current": false
         },
         {
-          "id": "group/LPG",
-          "name": "LPG",
+          "id": "group/Chaness",
+          "name": "Chaness",
           "current": false
         }
       ],
@@ -566095,11 +566115,6 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-B.Crown",
-          "name": "B.Crown",
-          "current": false
-        },
-        {
           "id": "group/wiki-PURE",
           "name": "PURE",
           "current": false
@@ -566107,6 +566122,11 @@
         {
           "id": "group/wiki-BARA",
           "name": "BARA",
+          "current": false
+        },
+        {
+          "id": "group/wiki-B.Crown",
+          "name": "B.Crown",
           "current": false
         }
       ],
@@ -567050,13 +567070,13 @@
       ],
       "groups": [
         {
-          "id": "group/Leader-S-T",
-          "name": "Leader'S T",
+          "id": "group/Leader-S",
+          "name": "Leader'S",
           "current": false
         },
         {
-          "id": "group/Leader-S",
-          "name": "Leader'S",
+          "id": "group/Leader-S-T",
+          "name": "Leader'S T",
           "current": false
         }
       ],
@@ -567275,7 +567295,7 @@
           "hex": "#c2c2c2"
         }
       ],
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/1/10/BEGRITZ_Taebum_2026_profile_photo.png/revision/latest/scale-to-width-down/500?cb=20261128021957",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/79/BEGRITZ_Taebum_Snow_in_Summer_concept_photo.png/revision/latest/scale-to-width-down/375?cb=20261222162014",
       "description": "Taebum (태범) is a South Korean virtual singer under DNABLE. He is a member of the virtual boy group BEGRITZ.",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/Taebum"
@@ -570965,13 +570985,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Siren_(group)",
-          "name": "Siren",
+          "id": "group/wiki-Honeysh",
+          "name": "Honeysh",
           "current": false
         },
         {
-          "id": "group/wiki-Honeysh",
-          "name": "Honeysh",
+          "id": "group/wiki-Siren_(group)",
+          "name": "Siren",
           "current": false
         }
       ],
@@ -571016,13 +571036,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-Girl2School",
-          "name": "Girl2School",
+          "id": "group/Red-Sun",
+          "name": "Red Sun",
           "current": false
         },
         {
-          "id": "group/Red-Sun",
-          "name": "Red Sun",
+          "id": "group/wiki-Girl2School",
+          "name": "Girl2School",
           "current": false
         }
       ],
@@ -571282,13 +571302,13 @@
       ],
       "groups": [
         {
-          "id": "group/wiki-RE:KIDS_HERO",
-          "name": "RE:KIDS HERO",
+          "id": "group/wiki-RE:KIDS_DREAM",
+          "name": "RE:KIDS DREAM",
           "current": false
         },
         {
-          "id": "group/wiki-RE:KIDS_DREAM",
-          "name": "RE:KIDS DREAM",
+          "id": "group/wiki-RE:KIDS_HERO",
+          "name": "RE:KIDS HERO",
           "current": false
         }
       ],
@@ -571733,14 +571753,14 @@
       ],
       "groups": [
         {
-          "id": "group/NTB",
-          "name": "NTB",
-          "current": true
-        },
-        {
           "id": "group/wiki-PUREBOY",
           "name": "PUREBOY",
           "current": false
+        },
+        {
+          "id": "group/NTB",
+          "name": "NTB",
+          "current": true
         }
       ],
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/01/NTB_Youngbo_Dramatic_concept_photo_%282%29.png/revision/latest/scale-to-width-down/333?cb=20240831152515",
@@ -588076,7 +588096,7 @@
         {
           "id": "idol/Aurora2",
           "name": "Aurora",
-          "current": true
+          "current": false
         },
         {
           "id": "idol/Nahyun6",
@@ -588104,7 +588124,7 @@
         "youtube": "https://www.youtube.com/channel/UCgSDdHK0MNXOHv7oBC2dHXA"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/3/34/AtHeart_3%214%21_gruop_concept_photo_1.png/revision/latest/scale-to-width-down/500?cb=20260807110209",
-      "description": "AtHeart (앳하트) is a seven-member girl group under TITAN CONTENT. They made their debut on August 13, 2025 with the EP Plot Twist.",
+      "description": "AtHeart (앳하트) is a six-member girl group under TITAN CONTENT. They made their debut on August 13, 2025 with the EP Plot Twist.",
       "wins": 0,
       "rank": 276,
       "sources": {
@@ -601096,7 +601116,7 @@
         "x": "https://twitter.com/CRAVITYstarship",
         "youtube": "https://www.youtube.com/channel/UCRm-0JVuUFh5HV7NGG7qXlQ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/b/b7/CRAVITY_2027_Season%27s_Greetings_group_concept_photo_1.png/revision/latest/scale-to-width-down/500?cb=20261123034436",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/0/0a/CRAVITY_2026_Christmas_Fan_Party_%27Wish_Upon_A_Star%27_group_concept_photo_3.png/revision/latest/scale-to-width-down/375?cb=20261222162157",
       "description": "CRAVITY (크래비티) is a nine-member boy group under Starship Entertainment. They debuted on April 14, 2020 with the mini album Hideout: Remember Who We Are - Season1..",
       "wins": 7,
       "rank": 59,
@@ -625304,7 +625324,7 @@
         "x": "https://twitter.com/HFU_official",
         "youtube": "https://www.youtube.com/channel/UCIN1B0QaNvjhcL7yPdAJY9w"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/a/a9/Hi-Fi_Un%21corn_Crack_group_concept_photo.png/revision/latest/scale-to-width-down/333?cb=20261124142611",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/73/Hi-Fi_Un%21corn_What_If_You_group_concept_photo_2.png/revision/latest/scale-to-width-down/333?cb=20261222162320",
       "description": "Hi-Fi Un!corn (Korean: 하이파이유니콘; Japanese: ハイファイユニコーン) is an five-member South Korean-Japanese band under FNC Entertainment. They debuted on June 26, 2023 with the digital single \"Over the Rainbow\".",
       "wins": 0,
       "rank": 643,
@@ -651684,7 +651704,6 @@
         "name": "NewDay"
       },
       "socials": {
-        "deezer": "https://www.deezer.com/artist/230277665",
         "facebook": "https://www.facebook.com/official.newid",
         "instagram": "https://www.instagram.com/official.newid/",
         "spotify": "https://open.spotify.com/artist/5nVspUGQRB4K3f1XxBBtyU",
@@ -651692,7 +651711,6 @@
         "x": "https://twitter.com/official_newID",
         "youtube": "https://m.youtube.com/@newid.official"
       },
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/d68e966c3fb21ea87bfd8701755cc213/1000x1000-000000-80-0-0.jpg",
       "description": "New:ID is an all-Filipino boy group under MLD Entertainment. Composed of members L, Jom, Macky, Thad, and Wilson, all members are former Dream Maker contestants.\n\n\nDespite not securing a spot in the group HORI7ON, the members caught the attention of MLD Entertainment and signed on as trainees on April 28, 2023.",
       "wins": 0,
       "rank": 1009,
@@ -663111,6 +663129,31 @@
       }
     },
     {
+      "id": "group/Q142885021",
+      "name": "MI VELORAZS",
+      "names": {
+        "korean": "MI VELORAZS",
+        "japanese": "MI VELORAZS",
+        "chinese": "MI VELORAZS",
+        "aliases": [
+          "VELORAZS"
+        ]
+      },
+      "active": true,
+      "debutDate": "2026",
+      "country": {
+        "name": "Malaysia",
+        "code": "my"
+      },
+      "socials": {
+        "youtube": "https://www.youtube.com/channel/UCozSAM1fs7_mACQZ--LTbhg"
+      },
+      "description": "MI VELORAZS is a Malaysian group. Debuted in 2026.",
+      "sources": {
+        "wikidata": "Q142885021"
+      }
+    },
+    {
       "id": "group/Q14944852",
       "name": "Mr.Mr",
       "names": {
@@ -663438,22 +663481,41 @@
         "chinese": "Eye To Eye"
       },
       "type": "girl",
-      "active": true,
+      "active": false,
       "debutDate": "2011-06-07",
+      "disbandDate": "2014",
+      "activeYears": "2011–2014",
       "country": {
         "name": "South Korea",
         "code": "kr"
       },
+      "companies": [
+        {
+          "name": "Santa Music"
+        }
+      ],
+      "members": [
+        {
+          "name": "Suhye",
+          "current": false
+        },
+        {
+          "name": "Jinseon",
+          "current": false
+        },
+        {
+          "name": "Narae",
+          "current": false
+        }
+      ],
       "fandom": {
         "name": "—"
       },
-      "socials": {
-        "deezer": "https://www.deezer.com/artist/64489"
-      },
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/3e7c21603a17afd4fdfa1c709dbfcc1e/1000x1000-000000-80-0-0.jpg",
-      "description": "Eye To Eye (아이 투 아이) is a South Korean girl group. Debuted on June 7, 2011. Fandom name: —.",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/2/2b/Eye_To_Eye_trio_Official_Promotional_Debut_Photo.png/revision/latest/scale-to-width-down/500?cb=20261222145439",
+      "description": "Eye To Eye (아이 투 아이) was a three-member South Korean R&B and ballad vocal group under Santa Music. Formed by Jung Yeop of Brown Eyed Soul under Santa Music. They debuted on June 7, 2011 with the mini-album Eye To Eye and disbanded in 2014.",
       "sources": {
         "wikidata": "Q16097433",
+        "fandom": "https://kpop.fandom.com/wiki/Eye_To_Eye",
         "kprofiles": "https://kprofiles.com/eye-eye-members-profile/"
       }
     },
@@ -671249,14 +671311,12 @@
         }
       ],
       "socials": {
-        "deezer": "https://www.deezer.com/artist/469825",
         "facebook": "https://www.facebook.com/idolmasterKR/",
         "instagram": "https://www.instagram.com/idolmaster_kr_official/",
         "spotify": "https://open.spotify.com/artist/7K8COA5tG3iTwNT0Qj3181",
         "x": "https://twitter.com/IDOLMASTER_KR",
         "youtube": "https://www.youtube.com/channel/UChRU8nMbPp1uLRCtd6K0MBg"
       },
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/ccf42db71e6fbc810cea727b96d3c30b/1000x1000-000000-80-0-0.jpg",
       "description": "Red Queen (Korean: 레드퀸) was a Korean pop project group under Interactive Media Mix that was formed for the drama THE IDOLM@STER KR.",
       "wins": 0,
       "rank": 740,
@@ -677896,7 +677956,7 @@
         "x": "https://twitter.com/SJ_DnE_official",
         "youtube": "https://www.youtube.com/channel/UCGZqzaAnwEVYAMyQod7I2sA"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/2/2c/SUPER_JUNIOR-D%26E_Inevitable_-_Repackage_group_concept_photo_3.png/revision/latest/scale-to-width-down/333?cb=20241126131045",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/98/SUPER_JUNIOR-D%26E_The_15_15_Part_1_duo_concept_photo_2.png/revision/latest/scale-to-width-down/500?cb=20261222165247",
       "description": "SUPER JUNIOR-D&E (슈퍼주니어-D&E) is the fifth subunit of the boy group SUPER JUNIOR. They debuted on December 16, 2011 with the digital single \"Oppa, Oppa\".",
       "wins": 2,
       "rank": 308,
@@ -689674,7 +689734,7 @@
         "x": "https://twitter.com/officialTheWind",
         "youtube": "https://www.youtube.com/channel/UCfmfKNecIMYD_40MWcds5WQ"
       },
-      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/74/The_Wind_Second_Wind_-_The_Wind_Sound_group_concept_photo_1.png/revision/latest/scale-to-width-down/400?cb=20261220152106",
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/96/The_Wind_Second_Wind_-_The_Wind_Sound_group_concept_photo_3.png/revision/latest/scale-to-width-down/333?cb=20261222165316",
       "description": "The Wind (Korean: 더윈드; Japanese: ザ·ウィンド) is a six-member boy group under With US Entertainment and PPangStar Entertainment. Originally as seven, they made their debut on May 15, 2023 with their first mini album Beginning : The Wind Page.",
       "wins": 1,
       "rank": 112,
@@ -727361,8 +727421,8 @@
       "type": "boy",
       "active": false,
       "debutDate": "2012-01-04",
-      "disbandDate": "2013",
-      "activeYears": "2011–2013, 2017",
+      "disbandDate": "2014",
+      "activeYears": "2011–2014, 2017",
       "country": {
         "name": "South Korea",
         "code": "kr"
@@ -727375,10 +727435,10 @@
         {
           "name": "The Groove Entertainment",
           "start": "2011",
-          "end": "2013"
+          "end": "2014"
         },
         {
-          "name": "Soiree",
+          "name": "Fourseasons Entertainment",
           "start": "2013"
         }
       ],
@@ -727410,7 +727470,7 @@
         "youtube": "https://www.youtube.com/@FIXthegroove"
       },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/c/cb/MAKER_Tumyeongingan_promotional_photo_%282%29.png/revision/latest/scale-to-width-down/500?cb=20261221100351",
-      "description": "MAKER (메이커), formerly known as F.I.X (픽스), was an independent four-member boy group. They debuted on January 4, 2012 with the mini album Please Don't Say.",
+      "description": "MAKER (메이커), formerly known as F.I.X (픽스), was an independent four-member boy group. Originally under The Groove Entertainment, they debuted on January 4, 2012 with the mini album Please Don't Say.",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/MAKER"
       }
@@ -728248,6 +728308,7 @@
         "x": "https://x.com/MSYH_zip",
         "youtube": "https://www.youtube.com/@망상유희"
       },
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/9/90/Mangsang_Yuhui_Group_Visual_December_2026.jpg/revision/latest/scale-to-width-down/500?cb=20261223020703",
       "description": "Mangsang Yuhui (망상유희); also known as MSYH; is a five-member girl group under CRUNCH CADAVER. They made their debut on September 6, 2025 with the single Act 0: Curtain Call.",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/Mangsang_Yuhui",
@@ -733669,6 +733730,7 @@
       "name": "Pam Pam",
       "names": {
         "korean": "팜팜",
+        "japanese": "パムパム",
         "aliases": [
           "Pam-Pam",
           "PAMPAM"
@@ -734802,7 +734864,7 @@
       },
       "companies": [
         {
-          "name": "Sponge Entertainment"
+          "name": "Direct By"
         }
       ],
       "members": [
@@ -734831,12 +734893,8 @@
           "current": false
         }
       ],
-      "socials": {
-        "fancafe": "https://cafe.daum.net/r-eal",
-        "website": "http://www.r-eal.net/"
-      },
       "imageUrl": "https://static.wikia.nocookie.net/kpop/images/7/71/R-eaL_Elle_April_2008_issue.png/revision/latest/scale-to-width-down/333?cb=20250630152747",
-      "description": "R-eaL (리얼) was a five-member cancelled pre-debut boy group under Sponge Entertainment. They had been in preparation for two years and were set for debut in late June 2008 with the mini album We Are R-eaL.",
+      "description": "R-eaL (리얼) was a five-member cancelled pre-debut boy group under Direct By. They had been in preparation for two years and were set for debut in late June 2008 with the mini album We Are R-eaL.",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/R-eaL"
       }
@@ -744270,6 +744328,46 @@
       "description": "Yell,O.W. (옐로우; also stylized as YellOW) was a four-member girl group under Big Brain Entertainment. They debuted on August 20, 2013 with the digital single \"This Is My Story\".",
       "sources": {
         "fandom": "https://kpop.fandom.com/wiki/Yell,O.W."
+      }
+    },
+    {
+      "id": "group/wiki-Yellow_Paper",
+      "name": "Yellow Paper",
+      "names": {
+        "korean": "옐로우페이퍼"
+      },
+      "type": "girl",
+      "active": false,
+      "debutDate": "2014-12-19",
+      "disbandDate": "2016",
+      "activeYears": "2014-2016",
+      "country": {
+        "name": "South Korea",
+        "code": "kr"
+      },
+      "companies": [
+        {
+          "name": "PurplePine Entertainment"
+        }
+      ],
+      "members": [
+        {
+          "name": "Gyeonghee",
+          "current": false
+        },
+        {
+          "name": "Seonae",
+          "current": false
+        }
+      ],
+      "fandom": {
+        "name": "—"
+      },
+      "imageUrl": "https://static.wikia.nocookie.net/kpop/images/5/5f/Yellow_Paper_Duo_Promotional_photo_of_Yellow_Paper.png/revision/latest/scale-to-width-down/500?cb=20261222193631",
+      "description": "Yellow Paper (옐로우페이퍼) was a South Korean indie ballad duo consisting of Gyeonghee and Seonae under PurplePine Entertainment. They debuted on December 19, 2014, with the digital single \"Happy Birthday\" (이 겨울, 너에게), and became inactive after their final single in December 2015.",
+      "sources": {
+        "fandom": "https://kpop.fandom.com/wiki/Yellow_Paper",
+        "kprofiles": "https://kprofiles.com/yellow-paper-members-profile/"
       }
     },
     {
